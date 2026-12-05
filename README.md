@@ -78,7 +78,7 @@ npm run validate
 2. **테이블 만들기**: 대시보드 SQL Editor 에 `supabase/schema.sql` 내용을 붙여 넣고 실행한다. 사용자는 자기 행만 읽고 쓸 수 있다(RLS).
 3. **Google 로그인 켜기**: Google Cloud Console 에서 OAuth 클라이언트(웹 애플리케이션)를 만들고, 승인된 리디렉션 URI 에 Supabase 가 알려 주는 콜백 주소(`https://<프로젝트>.supabase.co/auth/v1/callback`)를 넣는다. 발급된 클라이언트 ID·보안 비밀을 Supabase 의 Authentication → Providers → Google 에 입력한다.
 4. **돌아올 주소 허용**: Supabase 의 Authentication → URL Configuration 에서 Site URL 을 배포 주소로 두고, Redirect URLs 에 배포 주소와 `http://localhost:5173/` 를 추가한다.
-5. **키 넣기**: `.env.example` 을 `.env.local` 로 복사해 프로젝트 URL 과 anon(publishable) 키를 채운다. GitHub Pages 배포에는 저장소 Settings → Secrets and variables → Actions → **Variables** 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 를 등록한다.
+5. **키 넣기**: `.env.example` 을 `.env.local` 로 복사해 프로젝트 URL 과 anon(publishable) 키를 채운다. GitHub Pages 배포 빌드는 저장소에 포함된 `.env.production` 의 같은 두 값을 쓴다(공개되어도 되는 값만 둔다).
 
 주의: anon(publishable) 키는 브라우저에 공개되는 것이 정상입니다. `service_role`(secret) 키는 어디에도 넣지 마세요. Google 계정이 있는 사람은 누구나 로그인해 자기 기록을 저장할 수 있으므로, 가족만 쓰게 하려면 Google OAuth 동의 화면을 "테스트" 상태로 두고 테스트 사용자에 해당 계정만 등록하세요.
 
