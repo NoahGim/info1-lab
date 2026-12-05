@@ -10,3 +10,5 @@ docs_for_project/
 .env
 .env.*
 !.env.example
+local.env
+*.env
