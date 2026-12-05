@@ -1,8 +1,14 @@
+import { FIGURES } from '../content/figures';
 import { StatusBadge } from '../components';
 import { LESSONS } from '../content/lessons';
 import { DIFFICULTY_LABEL, SCOPE_LABEL, chapters, getChapter, getProblem } from '../lib/content';
 import { problemStatus, updateProgress, useProgress } from '../lib/progress';
 import { SimulatorHost, simTitle } from '../sim/registry';
+
+function PointFigure({ id }: { id: string }) {
+  const F = FIGURES[id];
+  return <F />;
+}
 
 export function LessonPage({ id }: { id: string }) {
   const p = useProgress();
@@ -56,7 +62,18 @@ export function LessonPage({ id }: { id: string }) {
           {lesson.points.map((pt) => (
             <div key={pt.term}>
               <dt>{pt.term}</dt>
-              <dd>{pt.text}</dd>
+              <dd>
+                {pt.steps ? (
+                  <ol className="steps">
+                    {pt.steps.map((st) => (
+                      <li key={st}>{st}</li>
+                    ))}
+                  </ol>
+                ) : (
+                  pt.text
+                )}
+                {pt.figure && FIGURES[pt.figure] && <PointFigure id={pt.figure} />}
+              </dd>
             </div>
           ))}
         </dl>

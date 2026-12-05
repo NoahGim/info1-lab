@@ -10,7 +10,8 @@ export interface Lesson {
   definition: string[];
   /** 직접 계산해 볼 때 생기는 불편 → 개념이 필요한 이유 */
   friction: string;
-  points: { term: string; text: string }[];
+  /** steps 가 있으면 text 대신 번호 붙은 순서로 보여 준다. */
+  points: { term: string; text: string; steps?: string[]; /** figures.tsx 의 FIGURES 키 */ figure?: string }[];
   example: { caption: string; code: string };
   pitfall: { title: string; wrong: string; why: string; fix: string };
   checklist?: string[];
@@ -25,13 +26,66 @@ export const LESSONS: Record<string, Lesson> = {
       '역변환: h = ⌊T / 3600⌋, m = ⌊(T mod 3600) / 60⌋, s = T mod 60',
       '정수 나눗셈의 정의: a = b·q + r, 0 ≤ r < b (b > 0) 일 때 q = a // b, r = a % b',
     ],
-    friction: '같은 계산을 값만 바꿔 여러 번 하려면 중간 결과에 이름을 붙여 두어야 한다. 그것이 binding 이다.',
+    friction: '같은 계산을 값만 바꿔 여러 번 하려면 중간 결과에 이름을 붙여 두어야 한다. 값에 이름을 붙이는 것을 연결(binding)이라고 한다.',
     points: [
-      { term: 'expression / statement', text: '표현식은 평가되어 값(object)이 된다. 대입문 x = 식 은 값을 만들지 않고, 이름 x 를 식의 값에 binding 하는 statement 다.' },
-      { term: 'name / binding', text: '이름은 값을 담는 상자가 아니라 object 를 가리키는 참조다. 재대입은 가리키는 대상을 바꾼다(재바인딩).' },
-      { term: 'int / float', text: '/ 는 항상 float (7 / 2 → 3.5, 6 / 2 → 3.0). // 는 내림 몫, % 는 나머지, ** 는 거듭제곱.' },
-      { term: '연산 우선순위', text: '** → 단항 - → *, /, //, % → +, -. 확신이 없으면 괄호를 쓴다. -3 ** 2 는 -9 다.' },
-      { term: 'input / print', text: 'input() 은 항상 str 을 돌려준다. 수로 쓰려면 int(...) 로 변환한다. PT 형식에서는 대개 입출력 대신 함수의 parameter 와 return 을 쓴다.' },
+      {
+        term: '식과 문장 (expression / statement)',
+        text: '',
+        figure: 'expr-statement',
+        steps: [
+          '식(expression)은 계산하면 값 하나가 나오는 것이다. 예: 3 + 4, T // 60, 7',
+          'Python 은 식을 만나면 먼저 계산해서 값 하나로 바꾼다. 3 + 4 는 7 이 된다. (이 계산을 "평가한다" 고 부른다.)',
+          'x = 3 + 4 를 만나면 ① 오른쪽 식을 계산해 7 을 만들고 ② 이름 x 를 그 7 에 연결한다.',
+          '이렇게 "무엇을 해라" 라고 시키는 한 줄을 문장(statement)이라고 한다. x = 3 + 4 줄 전체가 문장이다. (= 기호 하나가 문장인 것은 아니다.)',
+          '정리: 식은 값이 "나오는" 것, 문장은 일을 "시키는" 것. x = 3 + 4 에서 3 + 4 는 식이고, 줄 전체는 문장이다.',
+        ],
+      },
+      {
+        term: '이름과 연결 (name / binding)',
+        text: '',
+        figure: 'binding',
+        steps: [
+          'x = 7 은 "x 라는 상자에 7 을 넣는다" 보다 "7 에 x 라는 이름표를 붙인다" 로 생각하면 정확하다.',
+          '이름표를 붙이는 일을 연결(binding)이라고 한다.',
+          'x = 7 다음에 x = 10 을 하면, 이름표 x 를 7 에서 떼어 10 에 다시 붙인다. 7 이 10 으로 변하는 것이 아니다.',
+          'y = x 는 x 가 붙어 있는 값에 이름표 y 를 하나 더 붙인다. 그 뒤에 x 를 다른 값에 붙여도 y 는 그대로다.',
+        ],
+      },
+      {
+        term: '정수와 실수 (int / float)',
+        text: '',
+        figure: 'division',
+        steps: [
+          '소수점이 없는 수는 정수(int), 소수점이 있는 수는 실수(float)다. 3 은 int, 3.0 은 float.',
+          '/ 는 나눗셈이고 결과는 항상 실수다. 7 / 2 → 3.5, 6 / 2 → 3.0 (3 이 아니다).',
+          '// 는 몫만 구한다. 7 // 2 → 3',
+          '% 는 나머지만 구한다. 7 % 2 → 1',
+          '** 는 거듭제곱이다. 2 ** 3 → 8',
+          '개수처럼 정수여야 하는 답에는 / 대신 // 를 쓴다.',
+        ],
+      },
+      {
+        term: '계산 순서 (연산 우선순위)',
+        text: '',
+        figure: 'precedence',
+        steps: [
+          '수학처럼 곱셈·나눗셈을 덧셈·뺄셈보다 먼저 한다.',
+          '순서: ① ** (거듭제곱) → ② 앞에 붙는 - (음수 부호) → ③ *, /, //, % → ④ +, -',
+          '주의: -3 ** 2 는 9 가 아니라 -9 다. 거듭제곱을 먼저 하고 그다음 - 를 붙이기 때문이다. 9 를 원하면 (-3) ** 2 로 쓴다.',
+          '헷갈리면 괄호를 친다. 괄호 안이 항상 먼저 계산된다.',
+        ],
+      },
+      {
+        term: '입력과 출력 (input / print)',
+        text: '',
+        figure: 'input-output',
+        steps: [
+          'input() 은 키보드로 입력받은 것을 돌려준다. 숫자를 쳐도 항상 글자(str)로 온다.',
+          '숫자로 계산하려면 int(...) 로 바꿔야 한다. 예: n = int(input())',
+          'print(...) 는 값을 화면에 보여 준다.',
+          'PT 문제는 대개 input 과 print 를 쓰지 않는다. 값은 함수의 괄호 안 이름(parameter)으로 받고, 답은 return 으로 돌려준다. (2장에서 배운다.)',
+        ],
+      },
     ],
     example: {
       caption: '초를 시·분·초로 분해',
@@ -53,11 +107,63 @@ export const LESSONS: Record<string, Lesson> = {
     ],
     friction: '같은 식을 여러 곳에 복사하면 한 군데만 고쳐도 틀린다. 식에 이름을 붙여 한 번만 정의한다.',
     points: [
-      { term: 'parameter / argument', text: 'parameter 는 정의에 쓰인 이름, argument 는 호출할 때 넘기는 값. 호출 시 argument 가 parameter 에 binding 된다.' },
-      { term: 'frame / local namespace', text: '호출마다 새 frame 이 생기고, 그 안의 이름(local)은 함수가 끝나면 사라진다. 다른 호출의 local 과 섞이지 않는다.' },
-      { term: 'return', text: 'return 식 은 값을 호출 지점으로 돌려주고 함수를 즉시 끝낸다. return 없이 끝나면 None 을 반환한다.' },
-      { term: 'print ≠ return', text: 'print 는 화면에 쓰는 부수 효과다. 채점은 반환값으로 한다. "값을 반환하라" 는 문제에 print 를 쓰면 None 이 반환된다.' },
-      { term: 'indentation', text: '들여쓰기(공백 4칸)가 함수 몸체의 범위를 정한다. 손코딩에서는 세로선을 그어 깊이를 맞춘다.' },
+      {
+        term: '받는 이름과 넘기는 값 (parameter / argument)',
+        text: '',
+        figure: 'param-arg',
+        steps: [
+          '함수는 "값을 받아서 계산하고 결과를 돌려주는 것" 에 이름을 붙인 것이다. 수학의 f(t) = t² + 1 과 같다.',
+          'def f(t): 에서 괄호 안의 t 는 "나중에 값이 들어올 자리" 의 이름이다. 이것을 parameter 라고 한다.',
+          'f(5) 처럼 함수를 쓰는 것을 호출이라고 한다. 이때 넘기는 실제 값 5 를 argument 라고 한다.',
+          '호출하면 이름 t 가 값 5 에 연결된다. 1장의 t = 5 와 같은 일이 자동으로 일어난다.',
+          '정리: parameter 는 정의에 쓴 이름, argument 는 호출할 때 넘긴 값.',
+        ],
+      },
+      {
+        term: '함수의 작업 공간 (frame / local)',
+        text: '',
+        figure: 'frames',
+        steps: [
+          '함수를 호출할 때마다 그 호출만을 위한 작업 공간이 새로 생긴다. 이것을 frame 이라고 한다.',
+          '함수 안에서 만든 이름(t, inner 등)은 그 작업 공간 안에만 있다. 이런 이름을 local 이라고 한다.',
+          '함수가 끝나면 작업 공간은 통째로 사라진다. 안에 있던 이름도 함께 사라진다.',
+          '그래서 같은 함수를 두 번 호출해도 서로의 이름이 섞이지 않는다. 첫 번째 호출의 t 와 두 번째 호출의 t 는 다른 것이다.',
+          '함수 안에서 함수를 부르면 안쪽 함수가 먼저 끝나야 바깥 함수가 다음 줄로 넘어간다.',
+        ],
+      },
+      {
+        term: '값 돌려주기 (return)',
+        text: '',
+        figure: 'return-value',
+        steps: [
+          'return 식 은 식을 계산한 값을 함수를 호출한 자리로 돌려준다.',
+          '그래서 f(3) + 1 에서 f(3) 은 돌려받은 값 10 으로 바뀌고, 전체는 11 이 된다.',
+          'return 을 만나면 함수는 그 자리에서 바로 끝난다. 그 아래 줄은 실행되지 않는다.',
+          'return 없이 함수가 끝나면 "값이 없음" 을 뜻하는 None 이 돌려진다.',
+        ],
+      },
+      {
+        term: 'print 와 return 은 다르다',
+        text: '',
+        figure: 'print-vs-return',
+        steps: [
+          'print 는 값을 화면에 보여 주기만 한다. 호출한 쪽에 값을 돌려주지는 않는다.',
+          'return 은 값을 호출한 쪽에 돌려준다. 화면에는 아무것도 보이지 않는다.',
+          '문제가 "값을 반환하라(return)" 고 하면 반드시 return 을 써야 한다.',
+          'return 자리에 print 를 쓰면 화면에는 답이 보여도 돌려주는 값은 None 이라서 오답이 된다.',
+        ],
+      },
+      {
+        term: '들여쓰기 (indentation)',
+        text: '',
+        figure: 'indentation',
+        steps: [
+          'def f(t): 줄은 반드시 콜론(:)으로 끝난다.',
+          '그 아래에 공백 4칸을 들여 쓴 줄들이 함수의 몸체다. 들여쓰기가 "여기까지가 함수 안" 이라는 표시다.',
+          '들여쓰기를 멈춘 줄부터는 함수 밖이다.',
+          '손코딩에서는 줄 앞에 세로선을 그어 깊이를 맞추면 실수가 줄어든다.',
+        ],
+      },
     ],
     example: {
       caption: '보조 함수와 중첩 호출',
@@ -79,11 +185,63 @@ export const LESSONS: Record<string, Lesson> = {
     ],
     friction: '경우가 3개 이상이면 조건을 독립된 if 로 나열할 때 겹치거나 빠지는 값이 생기기 쉽다. if / elif / else 는 "위에서부터 처음 참인 하나" 만 실행해 분할을 보장한다.',
     points: [
-      { term: 'comparison', text: '<, <=, >, >=, ==, != 의 결과는 bool. = 는 대입, == 는 비교.' },
-      { term: 'if / elif / else', text: 'elif 의 조건은 "앞의 조건이 모두 False 였다" 는 전제 위에서 검사된다. 그래서 elif x < 3 은 0 ≤ x < 3 을 뜻할 수 있다.' },
-      { term: 'nested if', text: '분기 안의 분기. 바깥 조건이 참일 때만 안쪽 조건을 검사한다.' },
-      { term: 'multiple returns', text: '각 분기에서 바로 return 하면 이후 코드는 "그 경우가 아님" 을 전제로 쓸 수 있다. 모든 경로가 return 에 도달하는지 확인한다.' },
-      { term: '경계값 테스트', text: '경계 바로 아래·경계·바로 위의 세 값으로 손으로 확인한다.' },
+      {
+        term: '비교하기 (comparison)',
+        text: '',
+        figure: 'comparison',
+        steps: [
+          '두 값을 비교하면 결과는 True(참) 아니면 False(거짓) 둘 중 하나다. 이 두 값을 bool 이라고 한다.',
+          '비교 기호: < (작다), <= (작거나 같다), > (크다), >= (크거나 같다), == (같다), != (다르다).',
+          '주의: = 는 "이름을 값에 연결하라" 는 뜻이고(1장), == 는 "둘이 같은가?" 라는 질문이다. 조건에는 == 를 쓴다.',
+          '<= 와 >= 는 기호 순서가 정해져 있다. =< 나 => 로 쓰면 오류다.',
+        ],
+      },
+      {
+        term: '갈래 나누기 (if / elif / else)',
+        text: '',
+        figure: 'if-elif',
+        steps: [
+          'if 조건: 은 조건이 True 일 때만 그 아래 들여 쓴 줄을 실행한다.',
+          'elif 조건: 은 "위의 조건이 모두 False 였다면, 이 조건을 검사해라" 라는 뜻이다. (else if 의 줄임말)',
+          'else: 는 "위의 조건이 모두 False 였다면 무조건 여기" 라는 뜻이다. 조건을 쓰지 않는다.',
+          'Python 은 위에서부터 차례로 검사하다가 처음 True 가 나온 갈래 하나만 실행하고, 나머지는 검사하지도 않는다.',
+          '그래서 if x < 0 다음의 elif x < 3 은 이미 "x 는 0 이상" 이 보장된 상태다. 즉 0 이상이면서 3 미만을 뜻한다.',
+          'if, elif, else 줄은 모두 콜론(:)으로 끝난다.',
+        ],
+      },
+      {
+        term: '조건 안의 조건 (nested if)',
+        text: '',
+        figure: 'nested-if',
+        steps: [
+          'if 의 몸체 안에 또 if 를 쓸 수 있다. 이것을 중첩(nested)이라고 한다.',
+          '안쪽 if 는 바깥 조건이 True 일 때만 검사된다. 바깥이 False 면 안쪽은 건너뛴다.',
+          '안쪽 if 는 한 단계 더 들여 쓴다(공백 8칸). 들여쓰기 깊이가 "어느 조건 안에 있는지" 를 나타낸다.',
+          '중첩이 깊어지면 읽기 어렵다. elif 로 펼칠 수 있으면 펼치는 편이 실수가 적다.',
+        ],
+      },
+      {
+        term: '갈래마다 return 하기 (multiple returns)',
+        text: '',
+        figure: 'multi-return',
+        steps: [
+          '함수 안에서는 갈래마다 바로 return 할 수 있다.',
+          'return 을 만나면 함수가 끝나므로(2장), 그 아래 줄은 "위의 경우가 아닐 때" 만 실행된다.',
+          '꼭 확인할 것: 어떤 값이 들어와도 return 에 닿는가? 닿지 않는 길이 있으면 그때는 None 이 돌려진다.',
+          '마지막을 else 로 끝내면 빠지는 경우가 없어서 안전하다.',
+        ],
+      },
+      {
+        term: '경계값으로 확인하기',
+        text: '',
+        figure: 'boundary',
+        steps: [
+          '조건문에서 가장 많이 틀리는 곳은 경계다. < 로 써야 할 곳에 <= 를 쓰는 식의 실수다.',
+          '경계가 3 이라면 세 값을 넣어 본다: 바로 아래(2), 경계(3), 바로 위(4).',
+          '< 와 <= 는 경계값 3 에서만 결과가 다르다. 그래서 3 을 넣어 봐야 틀린 것을 찾을 수 있다.',
+          '문제에 "이상", "초과", "이하", "미만" 이 나오면 밑줄을 긋고 경계가 포함되는지부터 정한다.',
+        ],
+      },
     ],
     example: {
       caption: '절댓값 구간 분류',

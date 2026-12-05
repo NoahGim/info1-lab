@@ -263,3 +263,45 @@ input.wide { width: min(22rem, 78vw); }
   .sheet { border: none; padding: 0; }
   .answer-box { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+.points ol.steps{margin:.25rem 0 0;padding-left:1.4rem}.points ol.steps li{margin:.3rem 0;line-height:1.6}
+/* 개념 그림 */
+.fig-wrap { margin: 0.6rem 0 0.2rem; padding: 0.6rem 0.7rem; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; }
+.fig { display: block; width: 100%; max-width: 560px; height: auto; }
+.fig-box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.fig-box.value { fill: var(--ok-soft); stroke: var(--ok); }
+.fig-box.name { fill: var(--accent-soft); stroke: var(--accent); }
+.fig-box.hot { fill: var(--cur); stroke: var(--warn); }
+.fig-box.dim { stroke-dasharray: 4 3; }
+.fig-mono { font-family: var(--mono); font-size: 16px; fill: var(--text); }
+.fig-mono.dim { fill: var(--muted); }
+.fig-mono.hot-ink { fill: var(--warn); font-weight: 700; text-decoration: underline; }
+.fig-note { font-family: var(--sans); font-size: 13px; fill: var(--muted); }
+.fig-note.strong { fill: var(--text); font-weight: 700; }
+.fig-line { stroke: var(--muted); stroke-width: 1.6; }
+.fig-line.dashed { stroke-dasharray: 4 4; opacity: 0.6; }
+.fig-head { fill: var(--muted); }
+.fig-sep { stroke: var(--line); stroke-width: 1; }
+.fig-dot { fill: var(--ok); }
+.fig-dot.hot { fill: var(--warn); }
+.fig-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.fig-step { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--mono); color: var(--text); }
+.fig-step .btn { min-width: 2rem; padding: 0.15rem 0.5rem; }
+.fig-mono.small { font-size: 14px; }
+/* 개념 그림: 모양새와 움직임 */
+.fig-wrap { background: linear-gradient(180deg, var(--panel), var(--code-bg)); border-radius: 14px; padding: 0.8rem 0.9rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.fig-box { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.14)); transition: fill 0.25s ease, stroke 0.25s ease; }
+.fig-box.dim { filter: none; }
+.fig-mono { transition: fill 0.25s ease; }
+.fig-in { animation: fig-in 0.32s ease-out both; }
+.fig-pop { animation: fig-pop 0.3s ease-out both; transform-box: fill-box; transform-origin: center; }
+.fig-slide { transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes fig-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fig-pop { 0% { opacity: 0; transform: scale(0.8); } 70% { transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+.fig-ctrl { border-top: 1px dashed var(--line); padding-top: 0.55rem; margin-top: 0.6rem; }
+.fig-dots { display: inline-flex; gap: 5px; }
+.fig-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background 0.25s ease, transform 0.25s ease; }
+.fig-dots i.on { background: var(--accent); transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) {
+  .fig-in, .fig-pop { animation: none; }
+  .fig-slide, .fig-box, .fig-mono, .fig-dots i { transition: none; }
+}
