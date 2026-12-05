@@ -1,0 +1,3150 @@
+{
+  "schemaVersion": 1,
+  "problems": [
+    {
+      "id": "P01-01",
+      "chapter": "CH01",
+      "difficulty": "basic",
+      "prompt": "시·분·초를 총 초로 변환하라.",
+      "signature": "def seconds(h, m, s):",
+      "constraints": "모두 음이 아닌 정수.",
+      "examples": [
+        {
+          "args": [
+            1,
+            2,
+            3
+          ],
+          "expected": 3723
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1,
+            2,
+            3
+          ],
+          "expected": 3723
+        },
+        {
+          "args": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def seconds(h, m, s):\n    return 3600*h+60*m+s",
+      "hints": [
+        "단위를 맞춘다",
+        "1시간은 3600초",
+        "각 항을 합한다"
+      ],
+      "rationale": "단위 변환과 산술 표현식.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P01-02",
+      "chapter": "CH01",
+      "difficulty": "basic",
+      "prompt": "정수의 마지막 두 자릿수에 해당하는 값을 반환하라.",
+      "signature": "def last_two(n):",
+      "constraints": "n>=0, 문자열 금지.",
+      "examples": [
+        {
+          "args": [
+            12345
+          ],
+          "expected": 45
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            12345
+          ],
+          "expected": 45
+        },
+        {
+          "args": [
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            100
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def last_two(n):\n    return n % 100",
+      "hints": [
+        "나머지",
+        "100으로 나눈다",
+        "% 사용"
+      ],
+      "rationale": "정수 나머지.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P01-03",
+      "chapter": "CH01",
+      "difficulty": "medium",
+      "prompt": "a개를 최대 b개씩 담는 데 필요한 최소 상자 수.",
+      "signature": "def ceil_div(a, b):",
+      "constraints": "a>=0,b>0 정수.",
+      "examples": [
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            0,
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            9,
+            3
+          ],
+          "expected": 3
+        }
+      ],
+      "solution": "def ceil_div(a, b):\n    return (a+b-1)//b",
+      "hints": [
+        "올림 나눗셈",
+        "정확히 나누어지는 경우 확인",
+        "분자에 b-1 추가"
+      ],
+      "rationale": "정수 올림과 경계.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P01-04",
+      "chapter": "CH01",
+      "difficulty": "medium",
+      "prompt": "1²+2²+…+n²의 값을 공식으로 반환하라.",
+      "signature": "def sum_squares(n):",
+      "constraints": "n>=0, 반복 없이.",
+      "examples": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 30
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 30
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 385
+        }
+      ],
+      "solution": "def sum_squares(n):\n    return n*(n+1)*(2*n+1)//6",
+      "hints": [
+        "합 공식",
+        "n(n+1)(2n+1)/6",
+        "정수 나눗셈"
+      ],
+      "rationale": "수식 구현.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P02-01",
+      "chapter": "CH02",
+      "difficulty": "basic",
+      "prompt": "운동에너지 1/2 mv²를 반환하라.",
+      "signature": "def kinetic_energy(m, v):",
+      "constraints": "m>0, v 정수.",
+      "examples": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 9.0
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "expected": 9.0
+        },
+        {
+          "args": [
+            4,
+            -2
+          ],
+          "expected": 8.0
+        }
+      ],
+      "solution": "def kinetic_energy(m, v):\n    return 0.5*m*v**2",
+      "hints": [
+        "속도 부호",
+        "제곱",
+        "0.5 곱하기"
+      ],
+      "rationale": "반환값과 공식.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P02-02",
+      "chapter": "CH02",
+      "difficulty": "medium",
+      "prompt": "n개의 서로 다른 대상에서 순서 없이 두 개를 선택하는 수.",
+      "signature": "def choose_two(n):",
+      "constraints": "n>=0, 반복 없이.",
+      "examples": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 10
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def choose_two(n):\n    return n*(n-1)//2",
+      "hints": [
+        "순서 있는 쌍",
+        "중복 2배",
+        "2로 나눈다"
+      ],
+      "rationale": "조합 공식.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P02-03",
+      "chapter": "CH02",
+      "difficulty": "medium",
+      "prompt": "두 점 사이 거리의 제곱을 반환하라.",
+      "signature": "def square_distance(x1, y1, x2, y2):",
+      "constraints": "정수 좌표.",
+      "examples": [
+        {
+          "args": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "expected": 25
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "expected": 25
+        },
+        {
+          "args": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def square_distance(x1, y1, x2, y2):\n    return (x2-x1)**2+(y2-y1)**2",
+      "hints": [
+        "좌표 차",
+        "피타고라스",
+        "제곱의 합"
+      ],
+      "rationale": "기하 식.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P02-04",
+      "chapter": "CH02",
+      "difficulty": "medium",
+      "prompt": "다음 규칙을 반환하는 함수를 작성: f(t)=t²+1, 결과 f(f(x)). 보조 함수 사용 가능.",
+      "signature": "def nested_result(x):",
+      "constraints": "정수 x.",
+      "examples": [
+        {
+          "args": [
+            2
+          ],
+          "expected": 26
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            2
+          ],
+          "expected": 26
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            -1
+          ],
+          "expected": 5
+        }
+      ],
+      "solution": "def nested_result(x):\n    def f(t):\n        return t*t+1\n    return f(f(x))",
+      "hints": [
+        "안쪽 호출 먼저",
+        "반환값이 다음 argument",
+        "함수 합성"
+      ],
+      "rationale": "nested calls.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P03-01",
+      "chapter": "CH03",
+      "difficulty": "basic",
+      "prompt": "음수 -1, 0이면 0, 양수 1을 반환하라.",
+      "signature": "def sign(x):",
+      "constraints": "정수.",
+      "examples": [
+        {
+          "args": [
+            -5
+          ],
+          "expected": -1
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            -5
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 1
+        }
+      ],
+      "solution": "def sign(x):\n    if x<0:\n        return -1\n    if x>0:\n        return 1\n    return 0",
+      "hints": [
+        "세 구간",
+        "0 경계",
+        "multiple return"
+      ],
+      "rationale": "분기.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P03-02",
+      "chapter": "CH03",
+      "difficulty": "medium",
+      "prompt": "닫힌 구간 [a,b], [c,d]가 분리되면 0, 한 점에서만 만나면 1, 양의 길이로 겹치면 2.",
+      "signature": "def interval_relation(a, b, c, d):",
+      "constraints": "a<b, c<d 정수.",
+      "examples": [
+        {
+          "args": [
+            1,
+            3,
+            3,
+            5
+          ],
+          "expected": 1
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1,
+            3,
+            3,
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1,
+            5,
+            2,
+            3
+          ],
+          "expected": 2
+        }
+      ],
+      "solution": "def interval_relation(a, b, c, d):\n    left=max(a,c)\n    right=min(b,d)\n    if left>right:\n        return 0\n    if left==right:\n        return 1\n    return 2",
+      "hints": [
+        "공통 구간",
+        "왼쪽 경계와 오른쪽 경계",
+        "세 비교"
+      ],
+      "rationale": "경계 분류.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P03-03",
+      "chapter": "CH03",
+      "difficulty": "hard",
+      "prompt": "두 원: 일치 0, 내부 분리 1, 내접 2, 두 점 교차 3, 외접 4, 외부 분리 5.",
+      "signature": "def circle_relation(x1, y1, r1, x2, y2, r2):",
+      "constraints": "정수 좌표, 양의 정수 반지름. 거리 제곱 사용.",
+      "examples": [
+        {
+          "args": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "expected": 0
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            0,
+            0,
+            5,
+            1,
+            0,
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            0,
+            0,
+            5,
+            4,
+            0,
+            1
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            0,
+            0,
+            3,
+            3,
+            0,
+            2
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            0,
+            0,
+            3,
+            5,
+            0,
+            2
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            0,
+            0,
+            1,
+            3,
+            0,
+            1
+          ],
+          "expected": 5
+        }
+      ],
+      "solution": "def circle_relation(x1, y1, r1, x2, y2, r2):\n    d=(x1-x2)**2+(y1-y2)**2\n    lo=(r1-r2)**2\n    hi=(r1+r2)**2\n    if d==0 and lo==0:\n        return 0\n    if d<lo:\n        return 1\n    if d==lo:\n        return 2\n    if d<hi:\n        return 3\n    if d==hi:\n        return 4\n    return 5",
+      "hints": [
+        "중심 거리",
+        "반지름 합과 차",
+        "일치 먼저"
+      ],
+      "rationale": "기하와 분기 경계.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P03-04",
+      "chapter": "CH03",
+      "difficulty": "medium",
+      "prompt": "x<0이면 x², 0<=x<3이면 2x+1, x>=3이면 7을 반환.",
+      "signature": "def piecewise(x):",
+      "constraints": "정수.",
+      "examples": [
+        {
+          "args": [
+            -2
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            -2
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 7
+        }
+      ],
+      "solution": "def piecewise(x):\n    if x<0:\n        return x*x\n    elif x<3:\n        return 2*x+1\n    return 7",
+      "hints": [
+        "구간",
+        "경계 0,3",
+        "elif"
+      ],
+      "rationale": "조각별 함수.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P04-01",
+      "chapter": "CH04",
+      "difficulty": "basic",
+      "prompt": "n이 a,b 중 정확히 하나로만 나누어 떨어지는지 반환.",
+      "signature": "def divisible_exactly_one(n, a, b):",
+      "constraints": "a,b>0 정수.",
+      "examples": [
+        {
+          "args": [
+            6,
+            2,
+            3
+          ],
+          "expected": false
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            6,
+            2,
+            3
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            8,
+            2,
+            3
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            7,
+            2,
+            3
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def divisible_exactly_one(n, a, b):\n    return (n%a==0)!=(n%b==0)",
+      "hints": [
+        "두 Boolean",
+        "둘 다 참이면 거짓",
+        "!="
+      ],
+      "rationale": "exclusive or.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P04-02",
+      "chapter": "CH04",
+      "difficulty": "medium",
+      "prompt": "그레고리력의 유효한 날짜인지 판단. 윤년은 4의 배수이면서 100의 배수가 아니거나 400의 배수.",
+      "signature": "def valid_date(y, m, d):",
+      "constraints": "y>=1, m,d 정수.",
+      "examples": [
+        {
+          "args": [
+            2000,
+            2,
+            29
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            2000,
+            2,
+            29
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            1900,
+            2,
+            29
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            2024,
+            4,
+            31
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            2024,
+            13,
+            1
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def valid_date(y, m, d):\n    if m<1 or m>12 or d<1:\n        return False\n    leap=y%400==0 or (y%4==0 and y%100!=0)\n    if m==2:\n        return d<=28+leap\n    if m in (4,6,9,11):\n        return d<=30\n    return d<=31",
+      "hints": [
+        "월 범위",
+        "윤년 predicate",
+        "월별 일수"
+      ],
+      "rationale": "복합 조건.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P04-03",
+      "chapter": "CH04",
+      "difficulty": "medium",
+      "prompt": "원점 중심 고리의 내부 또는 경계에 점이 있는가?",
+      "signature": "def inside_ring(x, y, inner, outer):",
+      "constraints": "0<=inner<=outer, 정수.",
+      "examples": [
+        {
+          "args": [
+            3,
+            4,
+            2,
+            5
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            3,
+            4,
+            2,
+            5
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            0,
+            0,
+            1,
+            5
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            6,
+            0,
+            1,
+            5
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def inside_ring(x, y, inner, outer):\n    d=x*x+y*y\n    return inner**2<=d<=outer**2",
+      "hints": [
+        "거리 제곱",
+        "안쪽/바깥쪽 조건",
+        "연쇄 비교"
+      ],
+      "rationale": "predicate.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P04-04",
+      "chapter": "CH04",
+      "difficulty": "hard",
+      "prompt": "축에 평행한 두 직사각형 (a,b)-(c,d), (e,f)-(g,h)가 양의 면적으로 겹치는가?",
+      "signature": "def rectangle_overlap(a, b, c, d, e, f, g, h):",
+      "constraints": "a<c,b<d,e<g,f<h 정수.",
+      "examples": [
+        {
+          "args": [
+            0,
+            0,
+            3,
+            3,
+            2,
+            2,
+            4,
+            4
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            0,
+            0,
+            3,
+            3,
+            2,
+            2,
+            4,
+            4
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            0,
+            0,
+            3,
+            3,
+            3,
+            0,
+            4,
+            4
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def rectangle_overlap(a, b, c, d, e, f, g, h):\n    return max(a,e)<min(c,g) and max(b,f)<min(d,h)",
+      "hints": [
+        "각 축의 공통 구간",
+        "길이가 양수",
+        "and 결합"
+      ],
+      "rationale": "복합 기하 조건.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P05-01",
+      "chapter": "CH05",
+      "difficulty": "basic",
+      "prompt": "홀수 길이 리스트의 가운데 원소를 반환.",
+      "signature": "def middle(values):",
+      "constraints": "길이 양의 홀수.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              7,
+              3
+            ]
+          ],
+          "expected": 7
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              7,
+              3
+            ]
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            [
+              9
+            ]
+          ],
+          "expected": 9
+        }
+      ],
+      "solution": "def middle(values):\n    return values[len(values)//2]",
+      "hints": [
+        "길이",
+        "0부터 index",
+        "정수 나눗셈"
+      ],
+      "rationale": "인덱스.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P05-02",
+      "chapter": "CH05",
+      "difficulty": "medium",
+      "prompt": "인접한 두 원소의 합을 순서대로 담은 리스트 반환.",
+      "signature": "def adjacent_sum(values):",
+      "constraints": "빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "expected": [
+            6,
+            5
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "expected": [
+            6,
+            5
+          ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": []
+        }
+      ],
+      "solution": "def adjacent_sum(values):\n    result=[]\n    for i in range(len(values)-1):\n        result.append(values[i]+values[i+1])\n    return result",
+      "hints": [
+        "인접 인덱스",
+        "마지막 시작 위치",
+        "append"
+      ],
+      "rationale": "인덱스 경계와 결과 생성(보강).",
+      "source": "original_practice"
+    },
+    {
+      "id": "P05-03",
+      "chapter": "CH05",
+      "difficulty": "medium",
+      "prompt": "이웃한 원소의 값이 달라지는 횟수 반환.",
+      "signature": "def count_changes(values):",
+      "constraints": "빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              1
+            ]
+          ],
+          "expected": 2
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              1,
+              2,
+              2,
+              1
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              4
+            ]
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_changes(values):\n    count=0\n    for i in range(1,len(values)):\n        if values[i]!=values[i-1]:\n            count+=1\n    return count",
+      "hints": [
+        "이전 원소",
+        "1부터 시작",
+        "조건일 때 증가"
+      ],
+      "rationale": "인덱스 순회.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P05-04",
+      "chapter": "CH05",
+      "difficulty": "hard",
+      "prompt": "리스트가 앞뒤로 동일한지 반환.",
+      "signature": "def mirror_equal(values):",
+      "constraints": "빈 리스트 허용, slicing 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true
+        }
+      ],
+      "solution": "def mirror_equal(values):\n    for i in range(len(values)//2):\n        if values[i]!=values[len(values)-1-i]:\n            return False\n    return True",
+      "hints": [
+        "대칭 인덱스",
+        "절반만 검사",
+        "반례 조기 반환"
+      ],
+      "rationale": "대칭과 quantifier.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P06-01",
+      "chapter": "CH06",
+      "difficulty": "basic",
+      "prompt": "리스트 최댓값 반환.",
+      "signature": "def maximum(values):",
+      "constraints": "비어 있지 않은 정수 리스트, max/sort 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              -5,
+              -2,
+              -7
+            ]
+          ],
+          "expected": -2
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              -5,
+              -2,
+              -7
+            ]
+          ],
+          "expected": -2
+        },
+        {
+          "args": [
+            [
+              3
+            ]
+          ],
+          "expected": 3
+        }
+      ],
+      "solution": "def maximum(values):\n    best=values[0]\n    for i in range(1,len(values)):\n        if values[i]>best:\n            best=values[i]\n    return best",
+      "hints": [
+        "첫 원소 초기화",
+        "지금까지 최대",
+        "비교 후 갱신"
+      ],
+      "rationale": "maximum invariant.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P06-02",
+      "chapter": "CH06",
+      "difficulty": "medium",
+      "prompt": "최솟값이 처음 나타난 인덱스를 반환.",
+      "signature": "def argmin(values):",
+      "constraints": "비어 있지 않은 리스트, min/index/sort 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              2,
+              5
+            ]
+          ],
+          "expected": 1
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              2,
+              5
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              8
+            ]
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def argmin(values):\n    best=0\n    for i in range(1,len(values)):\n        if values[i]<values[best]:\n            best=i\n    return best",
+      "hints": [
+        "값 대신 index",
+        "동률 유지",
+        "엄격 비교"
+      ],
+      "rationale": "동률 처리.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P06-03",
+      "chapter": "CH06",
+      "difficulty": "hard",
+      "prompt": "서로 다른 값 중 두 번째로 큰 값, 없으면 None.",
+      "signature": "def second_largest(values):",
+      "constraints": "max/sort/set 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              9,
+              5,
+              2
+            ]
+          ],
+          "expected": 5
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              3,
+              9,
+              9,
+              5,
+              2
+            ]
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            [
+              4,
+              4
+            ]
+          ],
+          "expected": null
+        },
+        {
+          "args": [
+            [
+              -3,
+              -1,
+              -2
+            ]
+          ],
+          "expected": -2
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": null
+        }
+      ],
+      "solution": "def second_largest(values):\n    first=None\n    second=None\n    for x in values:\n        if first is None or x>first:\n            second=first\n            first=x\n        elif x!=first and (second is None or x>second):\n            second=x\n    return second",
+      "hints": [
+        "두 상태",
+        "최대 갱신 시 이전 최대",
+        "동률 제외"
+      ],
+      "rationale": "복수 상태 invariant.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P06-04",
+      "chapter": "CH06",
+      "difficulty": "hard",
+      "prompt": "연속으로 엄격하게 증가하는 가장 긴 구간 길이.",
+      "signature": "def longest_run(values):",
+      "constraints": "빈 리스트는 0.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              2,
+              4,
+              6,
+              8,
+              1
+            ]
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              3,
+              5,
+              2,
+              4,
+              6,
+              8,
+              1
+            ]
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              3,
+              3
+            ]
+          ],
+          "expected": 1
+        }
+      ],
+      "solution": "def longest_run(values):\n    if len(values)==0:\n        return 0\n    best=run=1\n    for i in range(1,len(values)):\n        if values[i]>values[i-1]:\n            run+=1\n        else:\n            run=1\n        if run>best:\n            best=run\n    return best",
+      "hints": [
+        "현재 길이와 최대 길이",
+        "끊기면 1",
+        "최대 갱신"
+      ],
+      "rationale": "상태 추적.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P07-01",
+      "chapter": "CH07",
+      "difficulty": "basic",
+      "prompt": "1~n에서 k의 배수 개수. 반복 사용.",
+      "signature": "def count_multiples(n, k):",
+      "constraints": "n>=0,k>0.",
+      "examples": [
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            0,
+            2
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_multiples(n, k):\n    count=0\n    for i in range(1,n+1):\n        if i%k==0:\n            count+=1\n    return count",
+      "hints": [
+        "범위",
+        "나머지 0",
+        "count 증가"
+      ],
+      "rationale": "counter.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P07-02",
+      "chapter": "CH07",
+      "difficulty": "medium",
+      "prompt": "양의 약수 개수.",
+      "signature": "def count_divisors(n):",
+      "constraints": "n>=1.",
+      "examples": [
+        {
+          "args": [
+            12
+          ],
+          "expected": 6
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            12
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            13
+          ],
+          "expected": 2
+        }
+      ],
+      "solution": "def count_divisors(n):\n    count=0\n    for d in range(1,n+1):\n        if n%d==0:\n            count+=1\n    return count",
+      "hints": [
+        "약수 정의",
+        "1부터 n까지",
+        "카운터"
+      ],
+      "rationale": "정수 탐색.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P07-03",
+      "chapter": "CH07",
+      "difficulty": "medium",
+      "prompt": "양쪽 이웃보다 모두 큰 내부 원소 개수.",
+      "signature": "def count_peaks(values):",
+      "constraints": "빈 리스트 허용, 양 끝 제외.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              4,
+              2,
+              5,
+              1
+            ]
+          ],
+          "expected": 2
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              4,
+              2,
+              5,
+              1
+            ]
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_peaks(values):\n    count=0\n    for i in range(1,len(values)-1):\n        if values[i]>values[i-1] and values[i]>values[i+1]:\n            count+=1\n    return count",
+      "hints": [
+        "양 끝 제외",
+        "두 비교",
+        "counter"
+      ],
+      "rationale": "경계와 복합 조건.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P07-04",
+      "chapter": "CH07",
+      "difficulty": "hard",
+      "prompt": "1~n에서 약수 개수가 홀수인 수의 개수.",
+      "signature": "def count_odd_divisor_numbers(n):",
+      "constraints": "n>=0.",
+      "examples": [
+        {
+          "args": [
+            30
+          ],
+          "expected": 5
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            30
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_odd_divisor_numbers(n):\n    count=0\n    for k in range(1,n+1):\n        divisors=0\n        for d in range(1,k+1):\n            if k%d==0:\n                divisors+=1\n        if divisors%2==1:\n            count+=1\n    return count",
+      "hints": [
+        "각 수마다 약수 개수",
+        "내부 counter 초기화",
+        "홀수 검사"
+      ],
+      "rationale": "중첩 counter; 제곱수 성질로 개선 가능.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P08-01",
+      "chapter": "CH08",
+      "difficulty": "basic",
+      "prompt": "음수가 하나라도 있는가?",
+      "signature": "def exists_negative(values):",
+      "constraints": "빈 리스트 허용, any 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              -2
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              -2
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            [
+              0,
+              2
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def exists_negative(values):\n    for x in values:\n        if x<0:\n            return True\n    return False",
+      "hints": [
+        "증거 하나",
+        "즉시 True",
+        "끝까지 없으면 False"
+      ],
+      "rationale": "존재 판정.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P08-02",
+      "chapter": "CH08",
+      "difficulty": "medium",
+      "prompt": "모든 원소가 짝수인가?",
+      "signature": "def all_even(values):",
+      "constraints": "빈 리스트 허용, all 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true
+        }
+      ],
+      "solution": "def all_even(values):\n    for x in values:\n        if x%2!=0:\n            return False\n    return True",
+      "hints": [
+        "반례",
+        "홀수 하나",
+        "끝까지 없으면 True"
+      ],
+      "rationale": "전체 판정.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P08-03",
+      "chapter": "CH08",
+      "difficulty": "medium",
+      "prompt": "비감소 순서인가?",
+      "signature": "def is_sorted(values):",
+      "constraints": "빈 리스트 허용, sort 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true
+        }
+      ],
+      "solution": "def is_sorted(values):\n    for i in range(1,len(values)):\n        if values[i]<values[i-1]:\n            return False\n    return True",
+      "hints": [
+        "인접 비교",
+        "감소가 반례",
+        "조기 반환"
+      ],
+      "rationale": "quantifier + index.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P08-04",
+      "chapter": "CH08",
+      "difficulty": "hard",
+      "prompt": "모든 서로 다른 인덱스 쌍의 최대공약수가 1인지 판정.",
+      "signature": "def all_pairwise_coprime(values):",
+      "constraints": "양의 정수 리스트, 빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              3,
+              5
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              6,
+              10,
+              7
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              2,
+              2
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def all_pairwise_coprime(values):\n    for i in range(len(values)):\n        for j in range(i+1,len(values)):\n            a,b=values[i],values[j]\n            while b!=0:\n                a,b=b,a%b\n            if a!=1:\n                return False\n    return True",
+      "hints": [
+        "모든 쌍",
+        "Euclid gcd",
+        "반례 즉시 종료"
+      ],
+      "rationale": "중첩 quantifier.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P09-01",
+      "chapter": "CH09",
+      "difficulty": "basic",
+      "prompt": "각 자릿수 합.",
+      "signature": "def digit_sum(n):",
+      "constraints": "n>=0, 문자열 금지.",
+      "examples": [
+        {
+          "args": [
+            12345
+          ],
+          "expected": 15
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            12345
+          ],
+          "expected": 15
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            1002
+          ],
+          "expected": 3
+        }
+      ],
+      "solution": "def digit_sum(n):\n    total=0\n    while n>0:\n        total+=n%10\n        n//=10\n    return total",
+      "hints": [
+        "마지막 자리",
+        "몫으로 줄이기",
+        "0에서 종료"
+      ],
+      "rationale": "while 상태 감소.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P09-02",
+      "chapter": "CH09",
+      "difficulty": "medium",
+      "prompt": "base**k >= limit인 최소 음이 아닌 k.",
+      "signature": "def first_power(base, limit):",
+      "constraints": "base>=2, limit>=1 정수.",
+      "examples": [
+        {
+          "args": [
+            2,
+            17
+          ],
+          "expected": 5
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            2,
+            17
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            3,
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            2,
+            16
+          ],
+          "expected": 4
+        }
+      ],
+      "solution": "def first_power(base, limit):\n    k=0\n    v=1\n    while v<limit:\n        v*=base\n        k+=1\n    return k",
+      "hints": [
+        "초기 1",
+        "조건 미달 동안",
+        "지수 count"
+      ],
+      "rationale": "종료 조건.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P09-03",
+      "chapter": "CH09",
+      "difficulty": "medium",
+      "prompt": "유클리드 호제법으로 최대공약수 반환.",
+      "signature": "def gcd(a, b):",
+      "constraints": "a,b 양의 정수.",
+      "examples": [
+        {
+          "args": [
+            48,
+            18
+          ],
+          "expected": 6
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            48,
+            18
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            7,
+            7
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            5,
+            13
+          ],
+          "expected": 1
+        }
+      ],
+      "solution": "def gcd(a, b):\n    while b!=0:\n        a,b=b,a%b\n    return a",
+      "hints": [
+        "나머지",
+        "동시 갱신",
+        "b=0"
+      ],
+      "rationale": "Euclid.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P09-04",
+      "chapter": "CH09",
+      "difficulty": "hard",
+      "prompt": "n이 1이 될 때까지 짝수면 n//2, 홀수면 3n+1. cap회 이내에 1이면 횟수, 아니면 -1.",
+      "signature": "def collatz_steps(n, cap):",
+      "constraints": "n>=1,cap>=0.",
+      "examples": [
+        {
+          "args": [
+            6,
+            8
+          ],
+          "expected": 8
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            6,
+            8
+          ],
+          "expected": 8
+        },
+        {
+          "args": [
+            6,
+            7
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            1,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def collatz_steps(n, cap):\n    steps=0\n    while n!=1 and steps<cap:\n        if n%2==0:\n            n//=2\n        else:\n            n=3*n+1\n        steps+=1\n    if n==1:\n        return steps\n    return -1",
+      "hints": [
+        "두 종료 조건",
+        "step 증가",
+        "종료 이유 확인"
+      ],
+      "rationale": "상태 제어.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P10-01",
+      "chapter": "CH10",
+      "difficulty": "basic",
+      "prompt": "격자에서 한 칸 이동한 좌표를 리스트로 반환. E=0,N=1,W=2,S=3.",
+      "signature": "def forward(x, y, direction):",
+      "constraints": "벽 없는 격자, direction 0~3.",
+      "examples": [
+        {
+          "args": [
+            2,
+            2,
+            0
+          ],
+          "expected": [
+            3,
+            2
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            2,
+            2,
+            0
+          ],
+          "expected": [
+            3,
+            2
+          ]
+        },
+        {
+          "args": [
+            2,
+            2,
+            1
+          ],
+          "expected": [
+            2,
+            3
+          ]
+        },
+        {
+          "args": [
+            2,
+            2,
+            3
+          ],
+          "expected": [
+            2,
+            1
+          ]
+        }
+      ],
+      "solution": "def forward(x, y, direction):\n    if direction==0:\n        return [x+1,y]\n    if direction==1:\n        return [x,y+1]\n    if direction==2:\n        return [x-1,y]\n    return [x,y-1]",
+      "hints": [
+        "방향 규칙",
+        "축 선택",
+        "좌표 반환"
+      ],
+      "rationale": "로봇 상태 모델, 자체 API.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P10-02",
+      "chapter": "CH10",
+      "difficulty": "medium",
+      "prompt": "좌회전 turns회 이후 방향 번호 반환(E=0,N=1,W=2,S=3).",
+      "signature": "def left_turns(direction, turns):",
+      "constraints": "turns>=0.",
+      "examples": [
+        {
+          "args": [
+            0,
+            3
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            0,
+            3
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            3,
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            2,
+            4
+          ],
+          "expected": 2
+        }
+      ],
+      "solution": "def left_turns(direction, turns):\n    return (direction+turns)%4",
+      "hints": [
+        "4방향 순환",
+        "나머지",
+        "좌회전 +1"
+      ],
+      "rationale": "방향 상태.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P10-03",
+      "chapter": "CH10",
+      "difficulty": "medium",
+      "prompt": "1차원 로봇이 오른쪽으로 이동, 0은 빈칸, 1은 벽. 벽 또는 끝 직전까지 이동 후 인덱스 반환.",
+      "signature": "def walk_until_wall(cells, start):",
+      "constraints": "cells[start]==0, 유효 start.",
+      "examples": [
+        {
+          "args": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            0
+          ],
+          "expected": 1
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              0,
+              0,
+              0
+            ],
+            1
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            [
+              0
+            ],
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def walk_until_wall(cells, start):\n    while start+1<len(cells) and cells[start+1]==0:\n        start+=1\n    return start",
+      "hints": [
+        "센서 역할",
+        "범위 먼저 확인",
+        "while 전진"
+      ],
+      "rationale": "자율 이동과 단락평가.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P10-04",
+      "chapter": "CH10",
+      "difficulty": "hard",
+      "prompt": "오른쪽으로 이동하며 현재 칸부터 벽(-1) 또는 끝 전까지 beeper 수를 합산. 각 비벽 칸은 0 이상의 beeper 개수.",
+      "signature": "def collect_beepers(cells, start):",
+      "constraints": "유효 start, cells[start]>=0.",
+      "examples": [
+        {
+          "args": [
+            [
+              2,
+              0,
+              3,
+              -1,
+              9
+            ],
+            0
+          ],
+          "expected": 5
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              2,
+              0,
+              3,
+              -1,
+              9
+            ],
+            0
+          ],
+          "expected": 5
+        },
+        {
+          "args": [
+            [
+              0
+            ],
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          "expected": 2
+        }
+      ],
+      "solution": "def collect_beepers(cells, start):\n    total=0\n    while start<len(cells) and cells[start]!=-1:\n        total+=cells[start]\n        start+=1\n    return total",
+      "hints": [
+        "현재 칸도 포함",
+        "종료 조건",
+        "누적"
+      ],
+      "rationale": "robot 유사 상태 문제.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P11-01",
+      "chapter": "CH11",
+      "difficulty": "medium",
+      "prompt": "소수인지 판정.",
+      "signature": "def is_prime(n):",
+      "constraints": "n>=0.",
+      "examples": [
+        {
+          "args": [
+            1
+          ],
+          "expected": false
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            2
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            49
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            17
+          ],
+          "expected": true
+        }
+      ],
+      "solution": "def is_prime(n):\n    if n<2:\n        return False\n    d=2\n    while d*d<=n:\n        if n%d==0:\n            return False\n        d+=1\n    return True",
+      "hints": [
+        "2 미만",
+        "약수 쌍",
+        "제곱근까지"
+      ],
+      "rationale": "소수 정의와 탐색 축소.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P11-02",
+      "chapter": "CH11",
+      "difficulty": "medium",
+      "prompt": "자릿수를 역순으로 한 정수 반환.",
+      "signature": "def reverse_digits(n):",
+      "constraints": "n>=0, 문자열 금지.",
+      "examples": [
+        {
+          "args": [
+            120
+          ],
+          "expected": 21
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            120
+          ],
+          "expected": 21
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            123
+          ],
+          "expected": 321
+        }
+      ],
+      "solution": "def reverse_digits(n):\n    result=0\n    while n>0:\n        result=result*10+n%10\n        n//=10\n    return result",
+      "hints": [
+        "한 자리 추출",
+        "기존 결과 ×10",
+        "몫 갱신"
+      ],
+      "rationale": "자릿수 누적.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P11-03",
+      "chapter": "CH11",
+      "difficulty": "hard",
+      "prompt": "1~n 중 약수 개수 최대인 정수, 동률이면 작은 값.",
+      "signature": "def most_divisors(n):",
+      "constraints": "n>=1.",
+      "examples": [
+        {
+          "args": [
+            10
+          ],
+          "expected": 6
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            10
+          ],
+          "expected": 6
+        },
+        {
+          "args": [
+            1
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            12
+          ],
+          "expected": 12
+        }
+      ],
+      "solution": "def most_divisors(n):\n    best=1\n    best_count=0\n    for k in range(1,n+1):\n        count=0\n        for d in range(1,k+1):\n            if k%d==0:\n                count+=1\n        if count>best_count:\n            best=k\n            best_count=count\n    return best",
+      "hints": [
+        "내부 counter",
+        "외부 maximum",
+        "엄격 비교"
+      ],
+      "rationale": "수론 + maximum.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P11-04",
+      "chapter": "CH11",
+      "difficulty": "hard",
+      "prompt": "모든 자릿수가 홀수인가?",
+      "signature": "def all_odd_digits(n):",
+      "constraints": "n>=0, 0은 한 자리 짝수, 문자열 금지.",
+      "examples": [
+        {
+          "args": [
+            13579
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            13579
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            13529
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def all_odd_digits(n):\n    if n==0:\n        return False\n    while n>0:\n        if (n%10)%2==0:\n            return False\n        n//=10\n    return True",
+      "hints": [
+        "0 특례",
+        "마지막 자리",
+        "반례 반환"
+      ],
+      "rationale": "while + quantifier.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P12-01",
+      "chapter": "CH12",
+      "difficulty": "medium",
+      "prompt": "1<=a<b<=n, a+b=s인 쌍 개수.",
+      "signature": "def count_pairs(n, s):",
+      "constraints": "n>=1, 정수 s.",
+      "examples": [
+        {
+          "args": [
+            7,
+            8
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            7,
+            8
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            6,
+            9
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            2,
+            8
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_pairs(n, s):\n    count=0\n    for a in range(1,n+1):\n        b=s-a\n        if a<b<=n:\n            count+=1\n    return count",
+      "hints": [
+        "순서 제한",
+        "b=s-a",
+        "유효 범위"
+      ],
+      "rationale": "탐색 공간 축소.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P12-02",
+      "chapter": "CH12",
+      "difficulty": "hard",
+      "prompt": "1<=a<b<c<=n, a+b+c=s인 삼중항 개수.",
+      "signature": "def count_triples(n, s):",
+      "constraints": "n>=1, 정수 s.",
+      "examples": [
+        {
+          "args": [
+            6,
+            10
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            6,
+            10
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            3,
+            6
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            3,
+            7
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_triples(n, s):\n    count=0\n    for a in range(1,n+1):\n        for b in range(a+1,n+1):\n            c=s-a-b\n            if b<c<=n:\n                count+=1\n    return count",
+      "hints": [
+        "a<b<c",
+        "c를 식으로 계산",
+        "상한 확인"
+      ],
+      "rationale": "중첩 반복과 조합.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P12-03",
+      "chapter": "CH12",
+      "difficulty": "hard",
+      "prompt": "1<=a<b<c<=n, a²+b²=c²인 삼중항 개수.",
+      "signature": "def count_pythagorean(n):",
+      "constraints": "n>=1.",
+      "examples": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 1
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            10
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def count_pythagorean(n):\n    count=0\n    for a in range(1,n+1):\n        for b in range(a+1,n+1):\n            for c in range(b+1,n+1):\n                if a*a+b*b==c*c:\n                    count+=1\n    return count",
+      "hints": [
+        "엄격 순서",
+        "3중 반복",
+        "제곱 비교"
+      ],
+      "rationale": "완전 탐색; 최적화 선택.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P12-04",
+      "chapter": "CH12",
+      "difficulty": "hard",
+      "prompt": "100, 500, 1000원으로 금액을 만드는 순서 없는 조합 수.",
+      "signature": "def coin_ways(amount):",
+      "constraints": "amount>=0 정수, 동전 무제한.",
+      "examples": [
+        {
+          "args": [
+            1000
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1000
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            50
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def coin_ways(amount):\n    count=0\n    for a in range(amount//1000+1):\n        for b in range((amount-1000*a)//500+1):\n            if (amount-1000*a-500*b)%100==0:\n                count+=1\n    return count",
+      "hints": [
+        "1000원/500원 개수",
+        "남은 금액",
+        "100원으로 가능한가"
+      ],
+      "rationale": "정수 조합.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P13-01",
+      "chapter": "CH13",
+      "difficulty": "medium",
+      "prompt": "등차수열 첫 n항 합.",
+      "signature": "def arithmetic_sum(first, diff, n):",
+      "constraints": "정수 first,diff,n>=0.",
+      "examples": [
+        {
+          "args": [
+            1,
+            1,
+            5
+          ],
+          "expected": 15
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            1,
+            1,
+            5
+          ],
+          "expected": 15
+        },
+        {
+          "args": [
+            3,
+            -2,
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            4,
+            2,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def arithmetic_sum(first, diff, n):\n    return n*(2*first+(n-1)*diff)//2",
+      "hints": [
+        "마지막 항",
+        "첫 항+마지막 항",
+        "공식"
+      ],
+      "rationale": "수식의 정수성.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P13-02",
+      "chapter": "CH13",
+      "difficulty": "medium",
+      "prompt": "등가속도 운동 위치 x+vt+1/2 at².",
+      "signature": "def exact_position(x, v, a, t):",
+      "constraints": "숫자 x,v,a,t, t>=0.",
+      "examples": [
+        {
+          "args": [
+            10,
+            0,
+            -10,
+            1
+          ],
+          "expected": 5.0
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            10,
+            0,
+            -10,
+            1
+          ],
+          "expected": 5.0
+        },
+        {
+          "args": [
+            1,
+            2,
+            0,
+            3
+          ],
+          "expected": 7.0
+        }
+      ],
+      "solution": "def exact_position(x, v, a, t):\n    return x+v*t+0.5*a*t*t",
+      "hints": [
+        "초기 위치",
+        "속도 항",
+        "가속도 항"
+      ],
+      "rationale": "물리 모델.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P13-03",
+      "chapter": "CH13",
+      "difficulty": "hard",
+      "prompt": "nCr을 정수로 반환.",
+      "signature": "def combination(n, r):",
+      "constraints": "0<=r<=n, math.comb 금지.",
+      "examples": [
+        {
+          "args": [
+            5,
+            2
+          ],
+          "expected": 10
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            5,
+            2
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            0,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            10,
+            3
+          ],
+          "expected": 120
+        }
+      ],
+      "solution": "def combination(n, r):\n    result=1\n    for k in range(1,r+1):\n        result=result*(n-k+1)//k\n    return result",
+      "hints": [
+        "C(n,0)=1",
+        "C(n,k) 관계",
+        "곱한 후 나눔"
+      ],
+      "rationale": "점화식 구현.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P13-04",
+      "chapter": "CH13",
+      "difficulty": "hard",
+      "prompt": "주어진 점에 가장 가까운 점의 인덱스, 동률이면 첫 점.",
+      "signature": "def nearest_point(points, x, y):",
+      "constraints": "points는 비어 있지 않은 [px,py] 리스트, sqrt 불필요.",
+      "examples": [
+        {
+          "args": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            0,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            0,
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def nearest_point(points, x, y):\n    best=0\n    for i in range(1,len(points)):\n        d=(points[i][0]-x)**2+(points[i][1]-y)**2\n        old=(points[best][0]-x)**2+(points[best][1]-y)**2\n        if d<old:\n            best=i\n    return best",
+      "hints": [
+        "거리 제곱",
+        "인덱스 최대/최소 패턴",
+        "동률"
+      ],
+      "rationale": "기하 + argmin.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P14-01",
+      "chapter": "CH14",
+      "difficulty": "basic",
+      "prompt": "오류 수정: for i in range(1,n): total+=i 는 n을 빠뜨린다. 1~n 합 반환.",
+      "signature": "def sum_to(n):",
+      "constraints": "n>=0, 반복 사용.",
+      "examples": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 10
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            4
+          ],
+          "expected": 10
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def sum_to(n):\n    total=0\n    for i in range(1,n+1):\n        total+=i\n    return total",
+      "hints": [
+        "range 끝 제외",
+        "n+1",
+        "빈 범위"
+      ],
+      "rationale": "off-by-one.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P14-02",
+      "chapter": "CH14",
+      "difficulty": "medium",
+      "prompt": "오류 수정: best=0으로 초기화한 maximum이 음수 리스트에서 틀린다. 최댓값 반환.",
+      "signature": "def fixed_max(values):",
+      "constraints": "비어 있지 않음, max 금지.",
+      "examples": [
+        {
+          "args": [
+            [
+              -3,
+              -5
+            ]
+          ],
+          "expected": -3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              -3,
+              -5
+            ]
+          ],
+          "expected": -3
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def fixed_max(values):\n    best=values[0]\n    for x in values:\n        if x>best:\n            best=x\n    return best",
+      "hints": [
+        "0이 실제 후보인가",
+        "첫 원소",
+        "갱신"
+      ],
+      "rationale": "초기값 오류.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P14-03",
+      "chapter": "CH14",
+      "difficulty": "medium",
+      "prompt": "오류 수정: 첫 원소가 양수가 아니면 즉시 False를 반환하는 함수. 양수가 하나라도 있는지 올바르게 구현.",
+      "signature": "def fixed_exists(values):",
+      "constraints": "빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              -1,
+              3
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              -1,
+              3
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            [
+              -1,
+              0
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "solution": "def fixed_exists(values):\n    for x in values:\n        if x>0:\n            return True\n    return False",
+      "hints": [
+        "False의 증거는 무엇인가",
+        "모든 원소 확인",
+        "return 위치"
+      ],
+      "rationale": "조기 반환 오류.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P14-04",
+      "chapter": "CH14",
+      "difficulty": "hard",
+      "prompt": "서로 다른 인덱스 i<j에서 합이 s인 쌍 개수. 잘못된 구현은 매 외부 반복마다 count=0으로 초기화한다. 수정하라.",
+      "signature": "def fixed_pair_count(values, s):",
+      "constraints": "빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              2
+            ],
+            3
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            [],
+            0
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def fixed_pair_count(values, s):\n    count=0\n    for i in range(len(values)):\n        for j in range(i+1,len(values)):\n            if values[i]+values[j]==s:\n                count+=1\n    return count",
+      "hints": [
+        "counter 범위",
+        "외부 반복 밖",
+        "i<j"
+      ],
+      "rationale": "counter reset 오류.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P15-01",
+      "chapter": "CH15",
+      "difficulty": "medium",
+      "prompt": "1<=a<b<c<=n인 삼각형 변 길이 조합 수.",
+      "signature": "def count_triangles(n):",
+      "constraints": "n>=1 정수.",
+      "examples": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 1
+        }
+      ],
+      "solution": "def count_triangles(n):\n    count=0\n    for a in range(1,n+1):\n        for b in range(a+1,n+1):\n            for c in range(b+1,n+1):\n                if a+b>c:\n                    count+=1\n    return count",
+      "hints": [
+        "가장 긴 변 c",
+        "a+b>c",
+        "엄격 순서"
+      ],
+      "rationale": "조합과 경계.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P15-02",
+      "chapter": "CH15",
+      "difficulty": "hard",
+      "prompt": "합이 s인 비어 있지 않은 연속 부분 구간 수.",
+      "signature": "def count_subarrays(values, s):",
+      "constraints": "음수와 0 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            3
+          ],
+          "expected": 4
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            3
+          ],
+          "expected": 4
+        },
+        {
+          "args": [
+            [
+              0,
+              0
+            ],
+            0
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [],
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              -1,
+              1
+            ],
+            1
+          ],
+          "expected": 3
+        }
+      ],
+      "solution": "def count_subarrays(values, s):\n    count=0\n    for i in range(len(values)):\n        total=0\n        for j in range(i,len(values)):\n            total+=values[j]\n            if total==s:\n                count+=1\n    return count",
+      "hints": [
+        "시작/끝 index",
+        "시작마다 합 초기화",
+        "음수 가능"
+      ],
+      "rationale": "중첩 누적.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P15-03",
+      "chapter": "CH15",
+      "difficulty": "hard",
+      "prompt": "1~n에서 양의 약수 정확히 3개인 수의 개수.",
+      "signature": "def count_exactly_three_divisors(n):",
+      "constraints": "n>=0.",
+      "examples": [
+        {
+          "args": [
+            30
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            30
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            4
+          ],
+          "expected": 1
+        }
+      ],
+      "solution": "def count_exactly_three_divisors(n):\n    answer=0\n    for k in range(1,n+1):\n        count=0\n        for d in range(1,k+1):\n            if k%d==0:\n                count+=1\n        if count==3:\n            answer+=1\n    return answer",
+      "hints": [
+        "각 자연수의 약수",
+        "내부 counter",
+        "정확히 3"
+      ],
+      "rationale": "함수 분해 가능; 소수 제곱 성질로 개선.",
+      "source": "original_practice"
+    },
+    {
+      "id": "P15-04",
+      "chapter": "CH15",
+      "difficulty": "hard",
+      "prompt": "왼쪽 원소 합과 오른쪽 원소 합이 같아지는 첫 인덱스 반환, 없으면 -1. 자기 자신은 합에서 제외.",
+      "signature": "def first_balance(values):",
+      "constraints": "빈 리스트 허용.",
+      "examples": [
+        {
+          "args": [
+            [
+              1,
+              7,
+              3,
+              6,
+              5,
+              6
+            ]
+          ],
+          "expected": 3
+        }
+      ],
+      "tests": [
+        {
+          "args": [
+            [
+              1,
+              7,
+              3,
+              6,
+              5,
+              6
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              5
+            ]
+          ],
+          "expected": 0
+        }
+      ],
+      "solution": "def first_balance(values):\n    right=0\n    for x in values:\n        right+=x\n    left=0\n    for i in range(len(values)):\n        right-=values[i]\n        if left==right:\n            return i\n        left+=values[i]\n    return -1",
+      "hints": [
+        "전체 합",
+        "현재 원소 오른쪽에서 제거",
+        "왼쪽 합 갱신"
+      ],
+      "rationale": "두 누적 상태.",
+      "source": "original_practice"
+    }
+  ]
+}

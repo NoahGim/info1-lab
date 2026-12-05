@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "chapters": [
+    {
+      "id": "CH01",
+      "title": "변수와 표현식",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0003",
+      "goal": "수학식을 Python 표현식과 대입으로 변환",
+      "concepts": [
+        "name/binding",
+        "expression/statement",
+        "int/float",
+        "//, %, **",
+        "input/print"
+      ],
+      "simulator": "binding",
+      "priority": "review",
+      "problem_ids": [
+        "P01-01",
+        "P01-02",
+        "P01-03",
+        "P01-04"
+      ]
+    },
+    {
+      "id": "CH02",
+      "title": "함수",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0004",
+      "goal": "입력과 반환 계약을 정하고 함수 호출을 추적",
+      "concepts": [
+        "parameter/argument",
+        "return/None",
+        "indentation",
+        "nested calls",
+        "local namespace/frame (보강)"
+      ],
+      "simulator": "functions",
+      "priority": "review",
+      "problem_ids": [
+        "P02-01",
+        "P02-02",
+        "P02-03",
+        "P02-04"
+      ]
+    },
+    {
+      "id": "CH03",
+      "title": "조건문",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0005",
+      "goal": "경계값을 포함한 분기 설계",
+      "concepts": [
+        "comparison",
+        "if/elif/else",
+        "nested if",
+        "multiple returns"
+      ],
+      "simulator": "branch",
+      "priority": "review",
+      "problem_ids": [
+        "P03-01",
+        "P03-02",
+        "P03-03",
+        "P03-04"
+      ]
+    },
+    {
+      "id": "CH04",
+      "title": "Boolean 함수",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0006",
+      "goal": "조건을 predicate로 분해",
+      "concepts": [
+        "and/or/not",
+        "short circuit",
+        "boolean return",
+        "common mistakes"
+      ],
+      "simulator": "boolean",
+      "priority": "review",
+      "problem_ids": [
+        "P04-01",
+        "P04-02",
+        "P04-03",
+        "P04-04"
+      ]
+    },
+    {
+      "id": "CH05",
+      "title": "리스트",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0008",
+      "goal": "길이와 인덱스로 고정 길이 데이터를 탐색",
+      "concepts": [
+        "len",
+        "index",
+        "index update",
+        "empty list"
+      ],
+      "simulator": "list",
+      "priority": "high",
+      "problem_ids": [
+        "P05-01",
+        "P05-02",
+        "P05-03",
+        "P05-04"
+      ]
+    },
+    {
+      "id": "CH06",
+      "title": "for와 Max/Min",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0007",
+      "goal": "반복 중 최적값의 의미를 유지",
+      "concepts": [
+        "range",
+        "+=",
+        "maximum/minimum",
+        "invariant (보강)"
+      ],
+      "simulator": "maxmin",
+      "priority": "high",
+      "problem_ids": [
+        "P06-01",
+        "P06-02",
+        "P06-03",
+        "P06-04"
+      ]
+    },
+    {
+      "id": "CH07",
+      "title": "Counter",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0009",
+      "goal": "조건을 만족하는 경우의 수를 누적",
+      "concepts": [
+        "counter",
+        "accumulation",
+        "range",
+        "robot basic moves"
+      ],
+      "simulator": "counter",
+      "priority": "high",
+      "problem_ids": [
+        "P07-01",
+        "P07-02",
+        "P07-03",
+        "P07-04"
+      ]
+    },
+    {
+      "id": "CH08",
+      "title": "Quantifier",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN000A",
+      "goal": "존재 및 전체 조건을 반례로 판정",
+      "concepts": [
+        "exists",
+        "forall",
+        "early return",
+        "beepers with if"
+      ],
+      "simulator": "quantifier",
+      "priority": "high",
+      "problem_ids": [
+        "P08-01",
+        "P08-02",
+        "P08-03",
+        "P08-04"
+      ]
+    },
+    {
+      "id": "CH09",
+      "title": "while",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN000B",
+      "goal": "종료 조건과 상태 변화 설계",
+      "concepts": [
+        "while",
+        "termination",
+        "state update",
+        "robot with while"
+      ],
+      "simulator": "while",
+      "priority": "high",
+      "problem_ids": [
+        "P09-01",
+        "P09-02",
+        "P09-03",
+        "P09-04"
+      ]
+    },
+    {
+      "id": "CH10",
+      "title": "Toy Robot",
+      "source_scope": "official_aligned",
+      "source_ref": "BIN0009~000C",
+      "goal": "센서에 따라 자율 이동하는 함수 작성",
+      "concepts": [
+        "move",
+        "turn",
+        "sensor",
+        "beeper",
+        "autonomous moves"
+      ],
+      "simulator": "robot",
+      "priority": "high",
+      "problem_ids": [
+        "P10-01",
+        "P10-02",
+        "P10-03",
+        "P10-04"
+      ]
+    },
+    {
+      "id": "CH11",
+      "title": "정수 연산과 수론",
+      "source_scope": "pt_extension",
+      "source_ref": "PT 보강",
+      "goal": "정수 성질을 함수화",
+      "concepts": [
+        "divisors",
+        "prime",
+        "gcd",
+        "digits"
+      ],
+      "simulator": "integer",
+      "priority": "high",
+      "problem_ids": [
+        "P11-01",
+        "P11-02",
+        "P11-03",
+        "P11-04"
+      ]
+    },
+    {
+      "id": "CH12",
+      "title": "중첩 반복과 조합",
+      "source_scope": "pt_extension",
+      "source_ref": "PT 보강",
+      "goal": "탐색 범위와 중복 제거 설계",
+      "concepts": [
+        "nested loop",
+        "enumeration",
+        "combinations",
+        "pruning"
+      ],
+      "simulator": "combinations",
+      "priority": "high",
+      "problem_ids": [
+        "P12-01",
+        "P12-02",
+        "P12-03",
+        "P12-04"
+      ]
+    },
+    {
+      "id": "CH13",
+      "title": "수학적 모델링",
+      "source_scope": "pt_extension",
+      "source_ref": "PT 보강",
+      "goal": "수학 정의와 계산 절차 연결",
+      "concepts": [
+        "formula",
+        "sequence",
+        "geometry",
+        "physics",
+        "boundary"
+      ],
+      "simulator": "math",
+      "priority": "high",
+      "problem_ids": [
+        "P13-01",
+        "P13-02",
+        "P13-03",
+        "P13-04"
+      ]
+    },
+    {
+      "id": "CH14",
+      "title": "코드 추적과 디버깅",
+      "source_scope": "pt_extension",
+      "source_ref": "PT 보강",
+      "goal": "실행 없이 상태를 검증하고 수정",
+      "concepts": [
+        "dry run",
+        "off-by-one",
+        "initialization",
+        "return placement"
+      ],
+      "simulator": "debug",
+      "priority": "high",
+      "problem_ids": [
+        "P14-01",
+        "P14-02",
+        "P14-03",
+        "P14-04"
+      ]
+    },
+    {
+      "id": "CH15",
+      "title": "실전 손코딩",
+      "source_scope": "pt_extension",
+      "source_ref": "PT 보강",
+      "goal": "독립적으로 복합 문제 해결",
+      "concepts": [
+        "exam",
+        "mixed patterns",
+        "paper coding",
+        "review"
+      ],
+      "simulator": null,
+      "priority": "high",
+      "problem_ids": [
+        "P15-01",
+        "P15-02",
+        "P15-03",
+        "P15-04"
+      ]
+    }
+  ]
+}

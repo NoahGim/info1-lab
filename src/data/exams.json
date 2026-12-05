@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "exams": [
+    {
+      "id": "E01",
+      "title": "진단 손코딩",
+      "minutes": 90,
+      "source": "original_mock_not_official",
+      "items": [
+        {
+          "problem_id": "P01-03",
+          "points": 10
+        },
+        {
+          "problem_id": "P02-04",
+          "points": 10
+        },
+        {
+          "problem_id": "P03-02",
+          "points": 15
+        },
+        {
+          "problem_id": "P07-02",
+          "points": 15
+        },
+        {
+          "problem_id": "P06-03",
+          "points": 15
+        },
+        {
+          "problem_id": "P12-02",
+          "points": 20
+        },
+        {
+          "problem_id": "P09-02",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "실전 A",
+      "minutes": 90,
+      "source": "original_mock_not_official",
+      "items": [
+        {
+          "problem_id": "P04-02",
+          "points": 15
+        },
+        {
+          "problem_id": "P05-03",
+          "points": 10
+        },
+        {
+          "problem_id": "P08-04",
+          "points": 20
+        },
+        {
+          "problem_id": "P11-02",
+          "points": 15
+        },
+        {
+          "problem_id": "P12-04",
+          "points": 20
+        },
+        {
+          "problem_id": "P15-02",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "실전 B",
+      "minutes": 90,
+      "source": "original_mock_not_official",
+      "items": [
+        {
+          "problem_id": "P03-03",
+          "points": 15
+        },
+        {
+          "problem_id": "P06-04",
+          "points": 15
+        },
+        {
+          "problem_id": "P10-04",
+          "points": 15
+        },
+        {
+          "problem_id": "P11-03",
+          "points": 20
+        },
+        {
+          "problem_id": "P13-03",
+          "points": 15
+        },
+        {
+          "problem_id": "P15-04",
+          "points": 20
+        }
+      ]
+    }
+  ]
+}
