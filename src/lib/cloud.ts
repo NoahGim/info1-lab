@@ -5,6 +5,7 @@ import { createClient, type Session, type SupabaseClient } from '@supabase/supab
 import { useSyncExternalStore } from 'react';
 import { mergeProgress, sameProgress } from './merge';
 import { getProgress, parseProgress, replaceProgress, subscribeProgress, type Progress } from './progress';
+import { setRemoteReviews } from './review';
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -30,9 +31,7 @@ const setState = (patch: Partial<CloudState>) => {
 };
 
 // PKCE 흐름: 로그인 후 돌아올 때 인증 코드가 ?code= 로 오므로 해시 라우팅(#/...)과 충돌하지 않는다.
-const client: SupabaseClient | null = cloudConfigured
-  ? createClient(URL_!, KEY!, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } })
-  : null;
+const client: SupabaseClient | null = cloudConfigured ? createClient(URL_!, KEY!, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }) : null;
 
 let session: Session | null = null;
 let running = false;
@@ -74,6 +73,7 @@ async function syncNow(): Promise<void> {
       if (upErr) throw new Error(upErr.message);
     }
     setState({ status: 'synced', lastSync: Date.now() });
+    void loadReviews();
   } catch (e) {
     setState({ status: 'error', error: (e as Error).message });
   } finally {
@@ -84,6 +84,13 @@ async function syncNow(): Promise<void> {
       schedule();
     }
   }
+}
+
+/** 본인에게 달린 모의고사 리뷰를 읽어 온다. 실패해도 동기화 상태에는 영향을 주지 않는다. */
+async function loadReviews(): Promise<void> {
+  if (!client || !session) return;
+  const { data, error } = await client.from('reviews').select('data').eq('user_id', session.user.id);
+  if (!error && data) setRemoteReviews(data.map((r) => r.data));
 }
 
 function schedule(): void {
@@ -97,6 +104,8 @@ function setSession(s: Session | null): void {
   session = s;
   if (!s) {
     setState({ status: 'signedOut', email: null, lastSync: null, error: null });
+    // 로그아웃하면 이 기기에 보관한 리뷰도 지운다. 처음 열 때의 "세션 없음" 에서는 지우지 않는다.
+    if (was) setRemoteReviews(null);
     return;
   }
   setState({ email: s.user.email ?? null });

@@ -13,3 +13,6 @@ docs_for_project/
 !.env.production
 local.env
 *.env
+
+# 로컬 미리보기용 개인 자료(시험 리뷰 등). 저장소가 공개이므로 올리지 않는다.
+src/local/

@@ -5,10 +5,13 @@ import { activeSession, createSession, formatClock, isExpired, remainingMs, sess
 import { addDays, kstDate, updateProgress, useProgress, type ExamSession } from '../lib/progress';
 import { grade, pyErrorMessage, type GradeResult } from '../lib/py';
 import { go } from '../lib/router';
+import { findReview, useReviews } from '../lib/review';
+import { ItemReviewView, ReviewSummary } from './ExamReview';
 
 export function ExamList() {
   const p = useProgress();
   const active = activeSession(p);
+  const reviews = useReviews();
   return (
     <div>
       <h1>모의고사</h1>
@@ -40,7 +43,8 @@ export function ExamList() {
                       <li key={s.id}>
                         <a href={`#/exam/${e.id}/${s.id}`}>
                           {kstDate(s.submittedAt!)} 응시 — {sc.graded === sc.total ? `${sc.score}점` : `채점 ${sc.graded}/${sc.total}문항`}
-                        </a>
+                        </a>{' '}
+                        {findReview(reviews, e.id, s.submittedAt) && <span className="tag ok">리뷰 있음</span>}
                       </li>
                     );
                   })}
@@ -192,6 +196,7 @@ function ExamResult({ exam, session }: { exam: Exam; session: ExamSession }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const sc = sessionScore(p, session);
+  const review = findReview(useReviews(), exam.id, session.submittedAt);
 
   const autoGrade = async () => {
     setBusy(true);
@@ -231,7 +236,10 @@ function ExamResult({ exam, session }: { exam: Exam; session: ExamSession }) {
       </p>
       <div className="card">
         <div className="big">
-          {sc.score} <span className="unit">/ 100점 (채점 완료 {sc.graded}/{sc.total}문항)</span>
+          {sc.score}{' '}
+          <span className="unit">
+            / 100점 (채점 완료 {sc.graded}/{sc.total}문항)
+          </span>
         </div>
         <p className="muted small">전체 테스트를 통과한 문항은 만점으로 채워지고, 나머지는 문항별 “부분점수” 에서 직접 채점합니다. 이 점수는 자체 기준이며 PT 합격 여부와 무관합니다.</p>
         <div className="row wrap">
@@ -248,6 +256,7 @@ function ExamResult({ exam, session }: { exam: Exam; session: ExamSession }) {
           </p>
         )}
       </div>
+      {review && <ReviewSummary review={review} />}
       {exam.items.map((item, i) => {
         const q = getProblem(item.problem_id)!;
         const a = p.attempts.find((x) => x.id === session.attemptIds[q.id]);
@@ -255,13 +264,18 @@ function ExamResult({ exam, session }: { exam: Exam; session: ExamSession }) {
           <section key={q.id} className="card">
             <h2>
               {i + 1}번 <span className="muted small">({item.points}점)</span>{' '}
-              {a?.auto && <span className={a.auto.passed === a.auto.total ? 'tag ok' : 'tag bad'}>테스트 {a.auto.passed}/{a.auto.total}</span>}{' '}
+              {a?.auto && (
+                <span className={a.auto.passed === a.auto.total ? 'tag ok' : 'tag bad'}>
+                  테스트 {a.auto.passed}/{a.auto.total}
+                </span>
+              )}{' '}
               {a && a.score !== null && <span className="tag">{a.score}점</span>}
             </h2>
             <ProblemStatement p={q} points={item.points} />
             <h3>내 답안</h3>
             <pre className="code plain">{a?.answer || '(미작성)'}</pre>
             {results[q.id] && <GradeView result={results[q.id]} />}
+            {review?.items[q.id] && <ItemReviewView review={review.items[q.id]} />}
             <details>
               <summary>해설 · 부분점수 채점</summary>
               <SolutionView p={q} />
