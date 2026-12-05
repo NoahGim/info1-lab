@@ -1,4 +1,8 @@
-import { FIGURES } from '../content/figures';
+import { FIGURES as F1 } from '../content/figures';
+import { FIGURES2 } from '../content/figures2';
+import { FIGURES3 } from '../content/figures3';
+
+const FIGURES: Record<string, () => JSX.Element> = { ...F1, ...FIGURES2, ...FIGURES3 };
 import { StatusBadge } from '../components';
 import { LESSONS } from '../content/lessons';
 import { DIFFICULTY_LABEL, SCOPE_LABEL, chapters, getChapter, getProblem } from '../lib/content';

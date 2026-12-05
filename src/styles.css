@@ -305,3 +305,10 @@ input.wide { width: min(22rem, 78vw); }
   .fig-in, .fig-pop { animation: none; }
   .fig-slide, .fig-box, .fig-mono, .fig-dots i { transition: none; }
 }
+.fig-count { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.fig-msg { flex-basis: 100%; color: var(--text); min-height: 2.6em; }
+.fig-wall { fill: none; stroke: var(--text); stroke-width: 3; }
+.fig-cell { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.fig-robot { fill: var(--accent); }
+.fig-turn { transition: transform 0.35s ease; }
+@media (prefers-reduced-motion: reduce) { .fig-turn { transition: none; } }

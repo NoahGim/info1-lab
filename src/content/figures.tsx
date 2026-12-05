@@ -3,7 +3,7 @@
 // lessons.ts 의 point.figure 에 아래 FIGURES 의 키를 적으면 그 항목 옆에 표시된다.
 import { useState, type ReactNode } from 'react';
 
-const Svg = ({ w = 520, h, label, children }: { w?: number; h: number; label: string; children: ReactNode }) => (
+export const Svg = ({ w = 520, h, label, children }: { w?: number; h: number; label: string; children: ReactNode }) => (
   <svg className="fig" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label}>
     <defs>
       <marker id="fig-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -15,7 +15,7 @@ const Svg = ({ w = 520, h, label, children }: { w?: number; h: number; label: st
 );
 
 type Kind = 'code' | 'value' | 'name' | 'dim' | 'hot';
-const Box = ({ x, y, w, h = 38, text, kind = 'code' }: { x: number; y: number; w: number; h?: number; text: string; kind?: Kind }) => (
+export const Box = ({ x, y, w, h = 38, text, kind = 'code' }: { x: number; y: number; w: number; h?: number; text: string; kind?: Kind }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} rx={kind === 'name' ? h / 2 : 8} className={`fig-box ${kind}`} />
     <text x={x + w / 2} y={y + h / 2} className={`fig-mono ${kind}`} textAnchor="middle" dominantBaseline="central">
@@ -23,25 +23,25 @@ const Box = ({ x, y, w, h = 38, text, kind = 'code' }: { x: number; y: number; w
     </text>
   </g>
 );
-const Arrow = ({ x1, y1, x2, y2, dashed }: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }) => (
+export const Arrow = ({ x1, y1, x2, y2, dashed }: { x1: number; y1: number; x2: number; y2: number; dashed?: boolean }) => (
   <line x1={x1} y1={y1} x2={x2} y2={y2} className={`fig-line${dashed ? ' dashed' : ''}`} markerEnd="url(#fig-arrow)" />
 );
-const Note = ({ x, y, text, anchor = 'middle', strong }: { x: number; y: number; text: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean }) => (
+export const Note = ({ x, y, text, anchor = 'middle', strong }: { x: number; y: number; text: string; anchor?: 'start' | 'middle' | 'end'; strong?: boolean }) => (
   <text x={x} y={y} className={`fig-note${strong ? ' strong' : ''}`} textAnchor={anchor}>
     {text}
   </text>
 );
 
-const Ctrl = ({ children }: { children: ReactNode }) => <div className="fig-ctrl">{children}</div>;
+export const Ctrl = ({ children }: { children: ReactNode }) => <div className="fig-ctrl">{children}</div>;
 /** 단계 진행 표시 점 */
-const Dots = ({ n, i }: { n: number; i: number }) => (
+export const Dots = ({ n, i }: { n: number; i: number }) => (
   <span className="fig-dots" aria-hidden="true">
     {Array.from({ length: n }, (_, k) => (
       <i key={k} className={k <= i ? 'on' : ''} />
     ))}
   </span>
 );
-const Wrap = ({ children }: { children: ReactNode }) => <div className="fig-wrap">{children}</div>;
+export const Wrap = ({ children }: { children: ReactNode }) => <div className="fig-wrap">{children}</div>;
 
 /** x = 3 + 4 : 오른쪽 식을 먼저 계산하고, 이름을 그 값에 연결한다. */
 function ExprStatement() {
@@ -126,7 +126,7 @@ function Binding() {
   );
 }
 
-const Stepper = ({ name, v, set, min, max }: { name: string; v: number; set: (n: number) => void; min: number; max: number }) => (
+export const Stepper = ({ name, v, set, min, max }: { name: string; v: number; set: (n: number) => void; min: number; max: number }) => (
   <span className="fig-step">
     {name} =
     <button className="btn" aria-label={`${name} 줄이기`} disabled={v <= min} onClick={() => set(v - 1)}>
@@ -246,11 +246,11 @@ function InputOutput() {
 // ───────── 2장 함수 ─────────
 
 /** 코드 여러 줄. hot 줄은 강조, dim 줄은 흐리게. */
-const Code = ({ x, y, lines, hot, dim = [] }: { x: number; y: number; lines: string[]; hot?: number; dim?: number[] }) => (
+export const Code = ({ x, y, lines, hot, dim = [], w = 236 }: { x: number; y: number; lines: string[]; hot?: number; dim?: number[]; w?: number }) => (
   <g>
     {lines.map((ln, i) => (
       <g key={i}>
-        {hot === i && <rect x={x - 6} y={y + i * 24 - 16} width={236} height={24} rx={5} className="fig-box hot" />}
+        {hot === i && <rect x={x - 6} y={y + i * 24 - 16} width={w} height={24} rx={5} className="fig-box hot" />}
         <text x={x} y={y + i * 24} className={`fig-mono small${dim.includes(i) ? ' dim' : ''}`} xmlSpace="preserve">
           {ln}
         </text>
@@ -434,8 +434,8 @@ function Indentation() {
 // ───────── 3장 조건문 ─────────
 
 /** 수직선. lo..hi 의 정수 눈금과 숫자를 그린다. */
-const lineX = (v: number, lo: number, hi: number) => 30 + ((v - lo) * 460) / (hi - lo);
-const NumberLine = ({ y, lo, hi, marks = [] }: { y: number; lo: number; hi: number; marks?: number[] }) => (
+export const lineX = (v: number, lo: number, hi: number) => 30 + ((v - lo) * 460) / (hi - lo);
+export const NumberLine = ({ y, lo, hi, marks = [] }: { y: number; lo: number; hi: number; marks?: number[] }) => (
   <g>
     <line x1={20} y1={y} x2={500} y2={y} className="fig-line" />
     {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((v) => (
@@ -449,7 +449,7 @@ const NumberLine = ({ y, lo, hi, marks = [] }: { y: number; lo: number; hi: numb
   </g>
 );
 /** 수직선 위에서 미끄러지는 x 표시 */
-const Marker = ({ v, lo, hi, y }: { v: number; lo: number; hi: number; y: number }) => (
+export const Marker = ({ v, lo, hi, y }: { v: number; lo: number; hi: number; y: number }) => (
   <g className="fig-slide" style={{ transform: `translateX(${lineX(v, lo, hi) - lineX(lo, lo, hi)}px)` }}>
     <circle cx={lineX(lo, lo, hi)} cy={y} r={11} className="fig-box name" />
     <text x={lineX(lo, lo, hi)} y={y} textAnchor="middle" dominantBaseline="central" className="fig-mono small">
@@ -457,7 +457,7 @@ const Marker = ({ v, lo, hi, y }: { v: number; lo: number; hi: number; y: number
     </text>
   </g>
 );
-const yesNo = (b: boolean) => (b ? 'True' : 'False');
+export const yesNo = (b: boolean) => (b ? 'True' : 'False');
 
 /** 비교의 결과는 True 또는 False 다. */
 function Comparison() {
