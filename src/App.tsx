@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { cloudConfigured, cloudStatusText, signInWithGoogle, useCloud } from './lib/cloud';
 import { CHAPTER_GROUPS, getChapter, validateContent } from './lib/content';
 import { activeSession } from './lib/exam';
 import { daysBetween, kstDate, problemStatus, updateProgress, useProgress, useSaveError } from './lib/progress';
@@ -18,6 +19,23 @@ const NAV: [string, string][] = [
   ['/review', '오답노트'],
   ['/settings', '설정'],
 ];
+
+function AccountBox() {
+  const c = useCloud();
+  if (!cloudConfigured) return null;
+  if (c.status === 'signedOut')
+    return (
+      <button className="btn" onClick={() => void signInWithGoogle()}>
+        Google 로그인
+      </button>
+    );
+  const mark = c.status === 'synced' ? '✓ 동기화됨' : c.status === 'syncing' ? '… 동기화 중' : '⚠ 동기화 실패';
+  return (
+    <a className={`tag${c.status === 'error' ? ' bad' : c.status === 'synced' ? ' ok' : ''}`} href="#/settings" title={`${c.email ?? ''} · ${cloudStatusText(c)}`}>
+      {mark}
+    </a>
+  );
+}
 
 function Page({ parts }: { parts: string[] }) {
   switch (parts[0]) {
@@ -89,6 +107,7 @@ export function App() {
         <a className="brand" href="#/">
           정보과학1 Interactive Lab <span className="muted small">비공식 개인 학습용</span>
         </a>
+        <AccountBox />
         <span className="muted small">{dday >= 0 ? `D-${dday}` : `D+${-dday}`}</span>
       </header>
       <nav id="sidebar" className={`sidebar no-print${menu ? ' open' : ''}`} aria-label="주 메뉴">
@@ -162,7 +181,7 @@ export function App() {
         ) : (
           <Page parts={parts} />
         )}
-        <footer className="foot no-print muted small">비공식 자체 제작 학습 자료 · 문제는 학교 기출이 아님 · 학습 기록은 이 브라우저에만 저장됨</footer>
+        <footer className="foot no-print muted small">비공식 자체 제작 학습 자료 · 문제는 학교 기출이 아님 · 학습 기록은 이 브라우저(로그인 시 본인 계정의 클라우드)에 저장됨</footer>
       </main>
     </div>
   );

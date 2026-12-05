@@ -38,7 +38,7 @@ npm run build:single
 npm test
 ```
 
-단위 테스트 30개: 데이터 ID 정합성, 시뮬레이터(최댓값 음수 입력, quantifier 빈 리스트, 중첩 반복 중복 제거, while 종료·무한 루프 가드, 로봇 벽·회전·수집), 시험 타이머 복원·만료, 기록 내보내기/가져오기 검증, 학생용 인쇄물의 정답 누출 없음.
+단위 테스트 36개: 데이터 ID 정합성, 시뮬레이터(최댓값 음수 입력, quantifier 빈 리스트, 중첩 반복 중복 제거, while 종료·무한 루프 가드, 로봇 벽·회전·수집), 시험 타이머 복원·만료, 기록 내보내기/가져오기 검증, 기기 간 기록 병합, 학생용 인쇄물의 정답 누출 없음.
 
 ```bash
 npm run validate
@@ -70,6 +70,18 @@ npm run validate
 - **부분점수**: 입출력 계약·초기화 20% / 핵심 알고리즘 45% / 조건·경계·반환 25% / 문법·명료성 10%. 자체 제안 기준입니다.
 - "독립 해결"은 힌트와 제출 전 해설 없이 정답을 낸 경우만 인정됩니다.
 
+## 기기 간 동기화 (Supabase + Google 로그인, 선택)
+
+설정하지 않으면 기록은 기기별 브라우저에만 저장됩니다. 설정하면 Google 로그인 후 패드와 컴퓨터의 기록이 자동으로 합쳐집니다. 제출·시험 기록은 어느 기기에서 만들었든 모두 보존하고, 같은 항목은 더 최근에 바뀐 쪽을 따릅니다.
+
+1. **Supabase 프로젝트 만들기**: supabase.com 에서 프로젝트를 만든다.
+2. **테이블 만들기**: 대시보드 SQL Editor 에 `supabase/schema.sql` 내용을 붙여 넣고 실행한다. 사용자는 자기 행만 읽고 쓸 수 있다(RLS).
+3. **Google 로그인 켜기**: Google Cloud Console 에서 OAuth 클라이언트(웹 애플리케이션)를 만들고, 승인된 리디렉션 URI 에 Supabase 가 알려 주는 콜백 주소(`https://<프로젝트>.supabase.co/auth/v1/callback`)를 넣는다. 발급된 클라이언트 ID·보안 비밀을 Supabase 의 Authentication → Providers → Google 에 입력한다.
+4. **돌아올 주소 허용**: Supabase 의 Authentication → URL Configuration 에서 Site URL 을 배포 주소로 두고, Redirect URLs 에 배포 주소와 `http://localhost:5173/` 를 추가한다.
+5. **키 넣기**: `.env.example` 을 `.env.local` 로 복사해 프로젝트 URL 과 anon(publishable) 키를 채운다. GitHub Pages 배포에는 저장소 Settings → Secrets and variables → Actions → **Variables** 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 를 등록한다.
+
+주의: anon(publishable) 키는 브라우저에 공개되는 것이 정상입니다. `service_role`(secret) 키는 어디에도 넣지 마세요. Google 계정이 있는 사람은 누구나 로그인해 자기 기록을 저장할 수 있으므로, 가족만 쓰게 하려면 Google OAuth 동의 화면을 "테스트" 상태로 두고 테스트 사용자에 해당 계정만 등록하세요.
+
 ## 제약 · 구현하지 않은 것
 
 - PT 의 실제 시험 시간·허용 문법·합격선은 확인되지 않았습니다. 90분·100점·12월 19일은 설정에서 바꿀 수 있는 자체 값입니다.
@@ -77,7 +89,8 @@ npm run validate
 - 문제의 금지 조건(`max`, `sort`, 문자열, slicing 등) 준수 여부는 자동으로 검사하지 않습니다.
 - 모의고사 잠금은 스스로 조건을 지키기 위한 장치일 뿐 실제 시험 수준의 보안이 아닙니다. 클라이언트에 포함된 정답·테스트는 숨겨진 자산이 아닙니다.
 - Python 실행은 완전한 보안 샌드박스가 아닙니다. 자기 답안을 돌리는 용도로만 쓰세요.
-- 학습 기록은 브라우저 localStorage 에만 저장됩니다. 기기를 옮길 때는 오답노트에서 JSON 으로 내보내세요. 원격 분석·전송은 없습니다.
+- 학습 기록은 브라우저 localStorage 에 저장되고, 동기화를 설정하고 로그인한 경우에만 본인 계정의 Supabase 행으로 올라갑니다. 원격 분석은 없습니다.
+- 동기화는 실제 Supabase 프로젝트에 연결해 검증하지 않았습니다(병합 로직은 단위 테스트, 로그인 화면은 표시만 확인).
 - 학교 원본 문서(`docs_for_project/ksa_handoff/sources/`)와 개인정보는 웹 번들에 포함하지 않았습니다.
 - 문제은행은 인수인계 데이터 60문제 그대로이며 추가·삭제하지 않았습니다.
 
@@ -87,10 +100,11 @@ npm run validate
 src/
   data/        curriculum.json, problems.json, exams.json, validate.py (인수인계 데이터 사본)
   content/     lessons.ts — 챕터별 수업 내용
-  lib/         content(로드·검증), progress(저장), exam(타이머), py(Pyodide Worker), recommend, router
+  lib/         content(로드·검증), progress(저장), merge·cloud(기기 간 동기화), exam(타이머), py(Pyodide Worker), recommend, router
   sim/         core(계약), traces1·2(trace generator), robotWorld, combos, TracePlayer, VizView, Extras, registry
   pages/       Home(대시보드·커리큘럼·문제은행), Lesson, Problem, Exam, Review(오답노트·설정), Print
-tests/         core.test.ts, print.test.tsx
+supabase/      schema.sql — 동기화용 테이블과 RLS 정책
+tests/         core.test.ts, merge.test.ts, print.test.tsx
 ```
 
 문제를 추가할 때는 `src/data/problems.json` 과 `curriculum.json` 의 `problem_ids` 를 함께 고친 뒤 `npm run validate` 와 `npm test` 를 통과시키세요.

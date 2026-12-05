@@ -5,3 +5,8 @@ dist-single
 
 # 학교 원본 문서(교직원 연락처 포함)와 학생 개인 상황이 담긴 인수인계 자료는 저장소에 올리지 않는다.
 docs_for_project/
+
+# 로컬 환경변수
+.env
+.env.*
+!.env.example

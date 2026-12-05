@@ -72,6 +72,10 @@ export interface Progress {
   examSessions: ExamSession[];
   settings: Settings;
   lastVisited: string | null;
+  /** 마지막으로 바뀐 시각(ms). 기기 간 병합에서 어느 쪽이 최신인지 판단한다. */
+  updatedAt: number;
+  /** 기록 초기화 시각(ms). 이보다 앞선 제출·시험은 병합할 때 되살리지 않는다. */
+  resetAt: number;
 }
 
 export function emptyProgress(): Progress {
@@ -84,6 +88,8 @@ export function emptyProgress(): Progress {
     examSessions: [],
     settings: { examDate: '2026-12-19', theme: 'system', teacherMode: false, examMinutes: null },
     lastVisited: null,
+    updatedAt: 0,
+    resetAt: 0,
   };
 }
 
@@ -123,6 +129,8 @@ export function parseProgress(data: unknown): Progress {
     examSessions: sessions as unknown as ExamSession[],
     settings: { ...base.settings, ...(isObj(data.settings) ? (data.settings as Partial<Settings>) : {}) },
     lastVisited: typeof data.lastVisited === 'string' ? data.lastVisited : null,
+    updatedAt: typeof data.updatedAt === 'number' ? data.updatedAt : 0,
+    resetAt: typeof data.resetAt === 'number' ? data.resetAt : 0,
   };
 }
 
@@ -172,6 +180,7 @@ export function getProgress(): Progress {
 export function updateProgress(fn: (draft: Progress) => void): void {
   const next = JSON.parse(JSON.stringify(state)) as Progress;
   fn(next);
+  next.updatedAt = Date.now();
   state = next;
   persist();
   emit();
@@ -187,6 +196,7 @@ const subscribe = (cb: () => void) => {
   listeners.add(cb);
   return () => listeners.delete(cb);
 };
+export const subscribeProgress = subscribe;
 
 export function useProgress(): Progress {
   return useSyncExternalStore(subscribe, getProgress);
